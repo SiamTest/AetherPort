@@ -1,532 +1,308 @@
-# AetherPort — Android and Windows
+<div align="center">
 
-This combined source project contains **Android 3.0.29** and **Windows 3.0.27**.
+<img src="docs/images/auralis-readme-banner.svg" alt="Auralis — a Telegram music and video player." width="900">
 
-Android 3.0.29 fixes the reproduced Hugging Face clone failure: the Hub returned HTTP 200 with an empty body to JGit's gzip-compressed Git requests, causing `Short read of block` during protocol-v2 ref discovery. Hugging Face Git requests now use uncompressed bodies with the correct content length while keeping JGit's HTTP, TLS, proxy and authentication handling. The fix covers publishing clones, Space ZIP downloads and pushes. Verified a read-only clone of `SiamReal/GateStream`, matching native Git, plus 14 targeted tests compiled against Android API 36. Full Gradle build/lint and a live authenticated push remain unverified here; Android Gradle plugin resolution is unavailable in this environment.
+**Your music. Your space.**
 
+A music and video player for **Android, Windows, and Apple Silicon Macs**, built with Flutter.<br>
+Bring your Telegram channels together for music, synced lyrics, and video. Save selected Telegram media for offline playback.
 
-Android 3.0.28 replaces the JDK-only HTTP test fixture with MockWebServer 4.12.0 to fix Android unit-test compilation. Android 3.0.28 retries interrupted Git clones and pushes once, including Hugging Face ZIP downloads. Clone retries discard partial temporary repositories; push retries keep the same commits and normal fast-forward checks. Persistent errors retain the transfer step and nested server details, with access tokens redacted. A screenshot alone cannot identify the original failing step; live Android/Hugging Face verification remains necessary. Validation: the original test compilation error reproduces against Android API 36 boot classes. The corrected repository helpers/tests compile against the same API 36 classpath, and 12 targeted JVM tests pass with the JDK HTTP server module unavailable, including a real local smart-HTTP Git server with deliberately truncated clone and push responses. Full Gradle test/lint validation here is blocked by Android Gradle plugin resolution. Source and release-script checks pass. See CHANGELOG.md for scope.
+<p>
+  <a href="https://github.com/Chowdhury-Siam/Auralis/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/Chowdhury-Siam/Auralis?style=for-the-badge&color=BFA5F5&label=Latest"></a>
+  <a href="https://github.com/Chowdhury-Siam/Auralis"><img alt="Repository size" src="https://img.shields.io/github/repo-size/Chowdhury-Siam/Auralis?style=for-the-badge&color=E8DFF5"></a>
+  <a href="LICENSE"><img alt="AGPL-3.0-or-later license" src="https://img.shields.io/badge/License-AGPL--3.0--or--later-BFA5F5?style=for-the-badge"></a>
+  <br>
+  <a href="https://flutter.dev"><img alt="Flutter" src="https://img.shields.io/badge/Powered_by-Flutter-02569B?style=for-the-badge&logo=flutter&logoColor=white"></a>
+  <a href="https://dart.dev"><img alt="Dart" src="https://img.shields.io/badge/Language-Dart-0175C2?style=for-the-badge&logo=dart&logoColor=white"></a>
+  <a href="https://core.telegram.org/tdlib"><img alt="Telegram connectivity through TDLib" src="https://img.shields.io/badge/Telegram-TDLib-2AABEE?style=for-the-badge&logo=telegram&logoColor=white"></a>
+</p>
 
-Android 3.0.26 keeps the Google OAuth callback listener active with a temporary foreground notification while Chrome is open. Complete sign-in within 150 seconds and return to AetherPort to save token.pickle. The service stops when the callback finishes or the attempt fails; cached token reuse and Windows 3.0.26 are unchanged. Ten targeted JVM tests (six callback, one pickle and three identity tests), Android API 36 OAuth compilation, and source/release checks pass. The 67 Windows tests also pass. The Android compilation uses placeholders only for generated resource identifiers and the MainActivity class reference; it is not a full APK build. Full Android build/lint and Android/Chrome device verification are still required.
+[**Download Latest**](https://github.com/Chowdhury-Siam/Auralis/releases/latest) · [**Setup Guide**](#get-started) · [**Report a Bug**](https://github.com/Chowdhury-Siam/Auralis/issues) · [**Build from Source**](#development)
 
-Android and Windows 3.0.27 normalize rejected decorative stars (`✦` / `✧`) to `✨` only in the Hugging Face upload’s root README YAML `emoji` field. The original ZIP, GitHub uploads and README body are unchanged. Other metadata errors still require correcting the source. Windows Git error dialogs now remove terminal colour codes and hyperlinks before truncation and token redaction. Validation for this update: 79 Windows tests and the Android JVM metadata regression test pass, including local Git publishes and unchanged ZIP-byte checks. Source and release checks pass. Full Android build/lint and live Hub publishing remain unverified.
+</div>
 
-The interface follows [Auralis](https://github.com/SiamTest/Auralis): charcoal backgrounds, violet accents, rounded filled controls and compact navigation. AetherPort keeps its own branding and features.
+> [!TIP]
+> **Hold Home to switch between Music and Video.** You can also choose which mode opens first in Settings.
 
-Validation for the v3.0.23 interface update: 54 Windows tests and native Tk page/button checks pass. The Android shared theme, controls and drawer APIs compile against Compose 1.8.1 / Material 3 1.3.2. The full Android unit-test/lint/APK run was blocked by HTTP 403 responses while resolving build dependencies; no complete APK build or Android device check is claimed.
+---
 
-Windows 3.0.26 and Android 3.0.25 handle authenticated Hugging Face profiles that hide both email and email-verification metadata. When email is absent, Git commits use the authenticated username’s Hub-supported `<username>@users.noreply.huggingface.co` address. Existing valid account emails remain unchanged. Explicitly unverified accounts, invalid identities and malformed supplied emails remain rejected. Windows Check token now reports **Hub no-reply fallback** instead of treating a hidden email as an error. No manual email or new token is required for this fallback. All 67 Python tests, three Android JVM identity tests, and source/release checks pass, including an actual local Git publish with the no-reply identity. Full Android build/lint, live Hub publishing and fresh installers have not been tested here.
+## 🧭 Explore
 
-Both platforms publish ZIPs with one commit per changed file. Android retains faster gallery thumbnails; Windows retains its saved repository chooser.
+- [Meet Auralis](#meet-auralis)
+- [Features](#features)
+- [Screenshots](#screenshots)
+- [Get started](#get-started)
+- [Library and collections](#library-and-collections)
+- [Playback and lyrics](#playback-and-lyrics)
+- [Video mode](#video-mode)
+- [Playlist photos and motion](#playlist-photos-and-motion)
+- [Stats and backups](#-stats-and-backups)
+- [Settings and privacy](#settings-and-privacy)
+- [Development](#development)
+- [Publishing](#publishing)
+- [Troubleshooting](#troubleshooting)
+- [Project status](#project-status)
+- [Developers](#developers)
+- [License](#license)
 
-- Android source remains at the repository root (`app/`, Gradle files and `tools/`).
-- Windows source is in `windows/`. Its Publish button opens the saved repository chooser for GitHub and Hugging Face; selecting a repository starts publishing directly without an extra confirmation dialog.
-- Both build workflows are in `.github/workflows/`. Upload the contents of this complete project together to preserve both platforms.
-- Android builds an APK and publishes its versioned release as Latest. Windows builds a portable ZIP and installer in the separate `windows-stable` release.
-- Existing Android signing secrets and the Android package name are preserved. Windows documentation and local build instructions are in [windows/README.md](windows/README.md).
+---
 
-The combined upload restores both workflows. Later Windows-only changes run the Windows workflow; Android changes run the Android workflow. Either workflow can also be started manually in GitHub Actions.
+<a id="meet-auralis"></a>
 
-# AetherPort Android
+## ✨ Meet Auralis
 
+**Music** combines tracks from the Telegram channels you select. **Video** browses a selected Telegram channel, and organizes its episodes and films. Each mode has its own Home, Browse, Library, sort preferences and playback controls.
 
+The interface adapts from phone navigation to a desktop sidebar. Song artwork can tint the player, and dialogs and dropdowns share themed surfaces and compact option cards. Flutter handles the interface, **libmpv** handles playback, and **TDLib** connects to Telegram. Streaming uses the original media bytes and supports byte-range seeking.
 
-AetherPort is a native Android workspace for publishing projects, connecting accounts, and reading galleries. Formerly ForgePort.
+---
 
+<a id="features"></a>
 
+## 💎 What You Can Do
 
-**Version:** 3.0.25
+| | Music | Video |
+| --- | --- | --- |
+| **Browse** | Combine audio from several channels | Select a channel and browse its video posts |
+| **Organize** | Search and sort songs, browse artists and albums, build playlists | Pick a season, movie, OVA, ONA, special, or ungrouped videos |
+| **Play** | Shuffle, repeat, reorder the queue, use Play next and a sleep timer | Resume episodes, preload eligible Telegram episodes, and change tracks, subtitles or speed |
+| **Explore** | Follow synced lyrics, translate them, or switch to Spectrum and Visualizer | Browse title information, poster previews and watching history |
+| **Keep** | Save supported media for offline playback and check listening stats | Save videos for offline playback and check watching stats |
 
-**Package:** `com.forgeport.android` (kept for upgrades and existing app data)  
+---
 
-**Minimum Android:** Android 8.0 (API 26)  
+<a id="screenshots"></a>
 
-**Target:** Android 16 (API 36)
+## 🖼️ A Look Inside
 
+<p align="center">
+  <img src="docs/screenshots/readme-library.png" alt="Desktop Music Library showing tracks from two Telegram channels and the playback dock" width="900">
+</p>
 
+<table>
+  <tr>
+    <td align="center"><strong>Now Playing</strong></td>
+    <td align="center"><strong>Synced Lyrics</strong></td>
+    <td align="center"><strong>Playlist</strong></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/readme-now-playing.png" alt="Mobile Now Playing with cover art and playback controls" width="260"></td>
+    <td><img src="docs/screenshots/readme-lyrics.png" alt="Mobile lyrics view highlighting the words as the song plays" width="260"></td>
+    <td><img src="docs/screenshots/readme-collections.png" alt="Mobile Music Library showing the Late Night Drive playlist" width="260"></td>
+  </tr>
+</table>
 
-## Local-first architecture
+<p align="center"><sub>Captured in Auralis using demo tracks, artwork, and lyrics.</sub></p>
 
+---
 
+<a id="get-started"></a>
 
-AetherPort does not require a hosted AetherPort server. Project staging, ZIP work, variables, Git operations, and Google OAuth token generation run on the Android device. Internet access is needed for GitHub, Hugging Face, Google, app update checks, and website browsing.
+## 🚀 Get Started
 
+Choose a package from [GitHub Releases](https://github.com/Chowdhury-Siam/Auralis/releases/latest).
 
+| Platform | Package | Installation |
+| --- | --- | --- |
+| **Android 7.0+** | ARM64 release APK | Open the APK on a compatible phone. Some releases also have an x86_64 build. |
+| **Windows x64** | `auralis-<version>-windows-x64-setup.exe` | Run the per-user installer. It needs the Microsoft Visual C++ 2015–2022 x64 runtime. |
+| **Windows portable** | Windows x64 ZIP | Extract the complete archive and run `auralis.exe` with the bundled DLLs and data. |
+| **Apple Silicon, macOS 12+** | `macos-universal.pkg` | Open the installer to install Auralis in Applications. The package contains arm64 binaries. |
 
-- Jetpack Compose **Material 3 Expressive principles** across the interface, implemented with the existing stable Material 3 APIs.
-- E-Hentai starts loading catalogue covers immediately without waiting for the offline library scan. It warms up to 12 nearby covers in batches of three, reuses cached images, skips duplicate URLs, retries interrupted thumbnail downloads once, and cancels speculative loading when you leave or the service reports its image limit. Full reader-page prefetch starts when reading, keeping the catalogue and details screens focused on small covers.
+1. On the welcome screen, choose **Customize setup**, or choose **Skip setup** to go to Home.
+2. Open **Browse → Connect Telegram**. Enter your phone number, login code and, if requested, two-step verification password. Custom builds without bundled Telegram application credentials prompt for your own API ID and hash.
+3. In Music, select one or more channels and open **Library**. In Video, select a channel in **Browse**. Saved Telegram copies are available from **Home** in either mode.
+4. Pull down to refresh supported Library and Browse views after new posts arrive. Music Browse also offers **Refresh library** to scan selected channels and cache missing artwork or lyrics.
 
-- The navigation drawer has exactly six sections: **GitHub, Hugging Face, Google, E-Hentai, Variables, Updates**.
+See [Android installs and signing](docs/ANDROID.md), the [Windows installer guide](docs/INSTALLER.md), and [first-run setup](docs/GUIDE.md#first-run-setup-and-appearance).
 
-- **GitHub** opens its Publish form directly. **Hugging Face** contains **Publish / Download** tabs with saved form/scroll state. The Projects screen and persistent staged-project selection have been removed; ZIPs are extracted temporarily only for publishing.
+---
 
-- **Google** contains authorization and token exports. **E-Hentai** contains browsing, reading, library/history and downloads. **Variables** and **Updates** remain their own sections.
+<a id="library-and-collections"></a>
 
-- **Settings → Project ZIP folder → Use Download** lists ZIPs directly in the device's primary **Download** folder, newest first, for both GitHub and Hugging Face. Android 11+ requires explicit **All files access**; Android 8–10 uses storage permission. Root is not required. Android's permission covers shared storage broadly; this feature accesses top-level ZIPs in Download without recursive scanning. Tap a trash icon in the centered ZIP chooser and confirm to **permanently delete the original ZIP** from Download, not merely hide it from the app. **Choose folder** uses persistent document access and requests write permission for deletions; if permission is read-only, reselect the folder in ZIP folder Settings. The newest ZIP is selected automatically; explicit older selections remain available.
+## 🎼 Library and Collections
 
-- A new mint-and-cyan portal mark appears on the launcher, splash screen, and drawer; Material 3 surfaces use the matching palette with a plain black dark background.
+- **All songs, Artists, and Albums** organize music from the selected channels. Search by song, artist, or channel, and choose a sort order such as Most played.
+- **Favorites and Playlists** collect tracks you want to keep. Playlist order is editable, and playlists can use a custom photo from your device.
+- **Recently played** helps you return to tracks you opened. Music Home also has a Daily Mix and shortcuts to your library and listening activity.
+- **Track actions** include Info, Play next, queue, favorites, playlists and offline saving. Playlist entries reference the original Telegram posts, so access to the source can still matter when playing a track that is outside your offline storage.
 
-- ZIPs are extracted only when publishing, with traversal and size checks. Temporary extracted copies are cleaned after success or failure; source ZIPs stay untouched. Choose ZIP/upload controls have been removed.
+See [favorites, playlists, and recent music](docs/GUIDE.md#favorites-playlists-and-recent-music).
 
-- Variables are encrypted with Android Keystore-backed AES-GCM.
+---
 
-- **Variables → Repositories** saves, edits and removes GitHub repositories and Hugging Face Spaces as encrypted `GITHUB_REPOSITORY_<LABEL>` / `HF_REPOSITORY_<LABEL>` variables. Generic repository variables with those prefixes also work. Publishing forms have no repository text field: **Publish** opens the saved repository chooser, and selecting a target starts publishing. Hugging Face downloads use the same chooser.
+<a id="playback-and-lyrics"></a>
 
-- GitHub publishing automatically resolves `GITHUB_TOKEN_<OWNER>` from the chosen repository owner.
+## 🎧 Playback and Lyrics
 
-- GitHub and Hugging Face repository operations use JGit locally. Each added, modified or deleted file creates its own commit, with the filename appended to your message. Unchanged files create no commits. A rename creates separate deletion and addition commits. The complete batch is pushed once; intermediate commits may not build independently.
+Open **Now Playing** from the mini-player. Swipe between tracks on the artwork, use the queue to reorder upcoming songs, or use repeat and the sleep timer. Android supports notification, lock-screen and headset controls. Desktop Up and Down adjust volume while the player is focused.
 
-- Commit message defaults/falls back to **Small bug fixes**. New commits use the account behind the selected token for both author and committer, even in organization/shared repositories. GitHub uses its account-linked no-reply address; Hugging Face uses the verified account email. Identity lookup errors stop publishing instead of crediting the app. Earlier commits are unchanged.
+### 📝 Find, translate, and update lyrics
 
-- Reader **Auto-scroll** offers a saved 1–60 second interval, immediate pause, page turns for RTL/LTR and gradual screen scrolling for vertical reading. It waits for loaded images and pauses during zoom, settings or background use.
+| Task | Where to go |
+| --- | --- |
+| Read lyrics or seek to a line | **Now Playing → Lyrics → Synced**. Use **Static** for selectable text. |
+| Supply your own lyrics | Use **Import .lrc file** or **Paste lyrics** in the Lyrics options. |
+| Find a better match | Open **Find lyrics online**. Hold or right-click it to search by an edited song name or artist. |
+| Choose translation languages | Open **Settings → Lyrics & translation → Direction**. The searchable dialog has source and target selectors, automatic source detection, and 119 languages. |
+| Choose a translator | Set a primary provider and optional fallback. Auralis supports Google Translate, MyMemory and DeepL API Free, and can copy lyrics to the DeepL website. |
+| Keep a translated copy | Use **Add translation**, **Save song with lyrics**, or **Update Telegram song** for eligible posts. The Telegram update can also change the title or artist. |
 
-- Gallery downloads and resumes show a centered **1–100% slider** and exact count before starting. The first selected pages are downloaded in reading order (rounded up); existing pages are skipped and kept, and the selection persists for resume.
+Auralis checks saved and embedded lyrics before contacting online providers such as LRCLIB, Lyrics.ovh and Japanese lyrics catalogs. It reuses cached translations and preserves original text and timestamps. For mixed Japanese and English lines it can send the Japanese fragment while retaining recognized English in place. Lyrics saved in a song edited by Auralis are protected from another automatic translation. The lyric writer supports MP3, FLAC and M4A.
 
-- Google OAuth uses a Desktop OAuth `credentials.json`, local `127.0.0.1` callback, offline access, and exports `token.pickle` / `token.json`.
+DeepL API Free settings hold up to **10 labeled keys** and show available account quota and device usage. Provider availability, coverage and quotas depend on the service. See [lyrics options and gestures](docs/INPUT_AND_TRANSLATIONS.md).
 
-- AetherPort has its own adaptive, round, monochrome, legacy, and Android 12+ splash logo resources.
+### 🎛️ Spectrum and Visualizer
 
-- **E-Hentai** has a unified mint/green Material 3 native catalogue with Popular, Latest, search, an adaptive portrait-cover grid, and a list toggle.
+Select **Spectrum** or **Visualizer** on the Lyrics screen. Spectrum has multiple styles, palettes and frame-rate options. Visualizer uses a curated offline collection of Butterchurn and ProjectM presets, with search, previous/next, shuffle, cycling and an expanded view. **Song-driven motion** responds to captured bass, mids and treble. Rendering adapts to load, and playback works independently of the visual panels.
 
-- **Filter** supports categories, language, uploader, minimum rating, and page-count ranges. Latest sends these to the website; Popular filters the site's ranked popular list using the official metadata API.
+Analysis uses local output audio. Android needs the permission labeled **Microphone** for its output-capture API, and Windows uses WASAPI loopback. Spectrum and Visualizer need a suitable Android System WebView or Edge WebView2 and graphics drivers. See the [visualizer guide and test notes](docs/VISUALIZERS.md) and [renderer licenses](third_party/visualizer/README.md).
 
-- Gallery details show a portrait cover, title, author, metadata, grouped tags, library/refresh/download actions, one Chapter row, and a theme-colored Start/Continue button.
+---
 
-- **Browse / Library / Downloads** bottom tabs keep the gallery experience native. Library opens saved titles and reading progress; Downloads has offline counts, live progress, and pause/resume controls.
+<a id="video-mode"></a>
 
-- GitHub is the startup screen; the previous Home page is removed. All other sections remain accessible through the navigation drawer.
+## 🎬 Video Mode
 
-- In-app updates check GitHub Releases on launch, support a persistent automatic-pop-up preference, show release notes, download with animated progress, verify SHA-256, and automatically continue into Android’s package installer.
+- **Browse, Library, and History.** Browse Telegram channels and view their episodes and films. History shows progress and watched status.
+- **Seasons and editions.** Catalogue matching uses AniList for anime. Use **Change title** to refine the match and click the poster to preview it. Auralis uses matched season artwork where available and short labels for editions such as **Movie** and **Special**.
+- **Resume and autoplay.** Video resumes from the last saved position, including titles marked watched after 85%. Once the current player is ready, Auralis starts preloading about ten seconds of the next queued Telegram video, using its average bitrate and a 16 MiB cap. The video cache keeps recent playback ranges and preloaded bytes across app restarts.
+- **Playback controls.** Choose a speed, adjust subtitle and audio tracks, use chapters and bookmarks, set a sleep timer, and save snapshots to Downloads. Android supports picture-in-picture and configurable touch gestures. Windows offers keyboard shortcuts and player diagnostics.
+- **Offline viewing.** Save a video for later playback and check its download status. Media availability depends on the source and your device storage.
 
+See [video playback](docs/GUIDE.md#telegram-video), [video skip controls](docs/VIDEO_SKIP.md), and [the Video mode overview](docs/VIDEO_PORT.md).
 
+---
 
-## Using the Download folder directly
+<a id="playlist-photos-and-motion"></a>
 
+## 🪄 Playlist Photos and Motion
 
+Choose a device image for a Music playlist. Photos are stored on the device. Phone navigation, artwork colors, centered dialogs and card-based menus adapt to window size and the selected theme. Auralis honors the system’s motion preference. You can also reduce animations in **Settings → Appearance & startup**.
 
-Open the Settings gear, tap **Use Download**, enable AetherPort's **All files access** in Android Settings, then return. No subfolder is needed: keep project ZIPs directly in Download. APKs, other files, folders and ZIPs inside subfolders are excluded. ZIPs are sorted newest first and share the same project selector in GitHub and Hugging Face. The chooser can delete a ZIP from the configured source after confirmation; this cannot be undone. A failed deletion reports an error and leaves the file available.
+---
 
+<a id="stats-exports-and-backups"></a>
 
+## 💾 Stats and Backups
 
-The choice persists across restarts. Returning to the app, opening the selector or tapping Refresh rereads the folder. While GitHub or Hugging Face is visible and resumed, a lightweight background scan refreshes the list every ten seconds (pausing while the archive picker is open) without a loading-bar flash. Automatic selection follows the newest ZIP. Choosing an older ZIP pins it until it disappears or **Use newest ZIP automatically** is selected; the archive is captured when Publish opens the repository chooser. If access is denied, the previous source stays selected; if access is later revoked, a recoverable message and **Allow Download access** action appear in Settings. **Choose folder** changes back to a picker-selected source, and **Disconnect folder** stops using that source. Disconnecting does not revoke Android's special permission; that permission can be disabled in Android Settings.
+| Feature | Where to find it |
+| --- | --- |
+| **Listening stats** | Music Home or **Settings → Storage & backup**. Review listening time, play counts, and track and artist rankings. |
+| **Watching stats** | Video Home or **Settings → Storage & backup**. Review watch time and activity. |
+| **Backup & Restore** | **Settings → Storage & backup**. Select sections to export, inspect a restore preview, or recover the previous snapshot. |
 
+A password-protected backup can include your Telegram connection. See the [backup and recovery guide](docs/GUIDE.md#listening-stats-export-and-backups).
 
+---
 
-Publishing to GitHub or Hugging Face automatically examines the extracted ZIP: one outer folder is removed when it is a wrapper, while flat or mixed root entries stay in place. Recognizable project directories (`src/`, `app/`, `.github/`, and similar) are retained when they are the only folder. The upload always replaces contents at the **repository root**, preserving `.git`; there is no manual wrapper toggle or target-path entry. Inspect changes in GitHub/Hugging Face after publishing if the archive layout is unusual.
+<a id="settings-and-privacy"></a>
 
+## ⚙️ Settings and Privacy
 
+Search **Settings** from either interface. Music and Video have separate playback and library preferences. **Storage & backup** includes both caches, activity, and backups. **Accounts & sync** contains Telegram and cloud sync. Find installed-version information and release notes under **About & updates**. During video playback, open **More → Video settings** for live diagnostics.
 
-Direct Download mode uses native Android storage access, not the restricted folder picker. Source ZIPs are rechecked before publishing and extracted only into temporary private storage, retaining existing compressed/extracted size and path-traversal checks. This APK distribution requests optional `MANAGE_EXTERNAL_STORAGE`; Google Play publication would require checking the platform's restricted-permission policy separately.
+Telegram credentials and the database key use Android Keystore or Windows DPAPI. Online lyric lookup sends the song metadata needed for the query, and translation sends the lyric text needed by the selected provider. Catalogue lookup uses the cleaned title. Review the [storage and architecture guide](docs/GUIDE.md#storage-and-architecture) and [Telegram build setup](docs/TELEGRAM_BUILD.md) for details.
 
+---
 
+<a id="development"></a>
 
-## Expressive UI and responsive layouts
+## 🛠️ Development
 
-
-
-The shared theme uses accessible color roles, a clear typography hierarchy, pill-shaped actions, rounded fields/dialogs/navigation, and asymmetric cards. GitHub, Hugging Face, Google, Variables and Updates share the mint/cyan identity; native gallery screens now use the shared mint/green palette.
-
-
-
-Stable Material 3 components provide semantics, ripples and minimum touch targets. Reusable wrappers add spring-based press/shape feedback, selection and dialog entry. Frequently changing cards use stable layout instead of animating every size change; dedicated expanding controls retain their spring transitions. Navigation and tab changes use spring transitions; search, gallery metadata and reader controls expand smoothly. Animations use Compose's system duration scale and stop animating when Android animations are disabled. This implementation uses stable Compose APIs rather than the prerelease `MaterialExpressiveTheme` or polygon `MaterialShapes` APIs.
-
-
-
-Layouts measure their available window constraints, so tablet, landscape and split-screen sizes work without device-type assumptions. Forms, gallery details and library content stop stretching at 840dp; the catalogue is bounded at 1200dp. Cover columns account for Android font scale, controls wrap, gallery cover/title content stacks when space is tight, dialogs scroll, and forms accommodate the keyboard.
-
-
-
-`ui/theme/ExpressivePreviews.kt` includes compact-phone, tablet-dark, landscape and 200% text component previews for Android Studio. `ResponsiveLayoutTest` checks phone/tablet boundaries and sweeps widths of 240–1200dp and font scales up to 200%. These logic checks and previews do not replace device/emulator verification.
-
-
-
-## Scrolling and Downloads fixes
-
-
-
-Decoded covers share an 8 MiB memory cache keyed by file path, modification time and size, avoiding repeat decoding when lists recycle items. Reader images keep their existing pixel limits. Gallery IDs/keys and ZIP mappings are computed once per data change, and saved/download lists are memoized. Session cookies remain fresh while the WebView user agent is initialized once. These changes target repeated work; frame-rate improvements have not been measured on a device.
-
-
-
-Removing a download deletes offline/partial page files and removes its download-status entry, so it disappears from Downloads. Saved-library membership, history, metadata and reading preview cache remain independent. Empty failed/paused entries can also be removed. Active downloads must finish pausing before removal becomes available; deletion failures are reported and remaining counts are recalculated.
-
-
-
-## Build locally
-
-
-
-Open the project in Android Studio or run:
-
-
+Use the Flutter **3.47.1** and Dart **3.13.1** versions pinned in CI.
 
 ```bash
-
-./gradlew assembleDebug
-
+git clone https://github.com/Chowdhury-Siam/Auralis.git
+cd Auralis
+flutter pub get --enforce-lockfile
+flutter analyze --no-pub --fatal-infos
+flutter test --no-pub --reporter expanded
+node tool/verify-visualizer.mjs
+node --test tool/release-policy.test.cjs
+python3 tool/release-notes.py
+python3 tool/verify-android.py --source-only
 ```
 
-
-
-The lightweight `gradlew` bootstrap downloads Gradle 8.11.1 on first use. Android SDK 36 and JDK 17 are required.
-
-
-
-## GitHub Actions: build + automatic release
-
-
-
-`.github/workflows/build-android.yml` runs on pushes to `main` / `master`, pull requests, and manual workflow runs.
-
-
-
-It:
-
-
-
-1. sets up Java 17 and Android SDK 36;
-
-2. runs source rules and the local stable-release script check;
-
-3. runs `testDebugUnitTest` and `lintDebug`;
-
-4. builds an APK;
-
-5. creates a SHA-256 checksum;
-
-6. uploads the APK as a workflow artifact; and
-
-7. creates `aetherport-update.json`; and
-
-8. on non-PR runs, automatically creates or updates the GitHub Release tagged from `versionName` (for example `v3.0.11`) with the APK, checksum, and update manifest.
-
-
-
-Every successful non-PR run publishes a stable GitHub release and marks it **Latest**, including when the application version still contains an alpha/beta/RC suffix. Rerunning a version uploads the new assets and promotes an existing prerelease/draft to a stable published release. The update manifest always reports `prerelease: false`.
-
-
-
-### Optional persistent release signing
-
-
-
-For an update-compatible signed release APK, add these GitHub repository secrets:
-
-
-
-```text
-
-ANDROID_KEYSTORE_BASE64
-
-ANDROID_STORE_PASSWORD
-
-ANDROID_KEY_ALIAS
-
-ANDROID_KEY_PASSWORD
-
-```
-
-
-
-`ANDROID_KEYSTORE_BASE64` is the Base64 form of your `.jks` / keystore file. When all four values are present the workflow runs `assembleRelease` and publishes the signed release APK. When they are absent, CI still succeeds and publishes the debug APK instead.
-
-
-
-Do not use a disposable signing key for production installs. Android requires future updates to be signed with the same key.
-
-
-
-## In-app updates
-
-
-
-AetherPort checks GitHub Releases when the app opens. GitHub Actions builds default to the repository that built the APK (`GITHUB_REPOSITORY`), so forked or renamed deployments use their own releases. Local builds fall back to `Chowdhury-Siam/ForgePort`. The navigation drawer exposes an **Updates** page for manual checks.
-
-
-
-The update flow:
-
-
-
-1. compares semantic versions against the installed `BuildConfig.VERSION_NAME`;
-
-2. allows prerelease updates when the installed build is alpha/beta/RC, while stable builds ignore prereleases;
-
-3. checks automatically on app launch and shows the update prompt only when **Automatic update pop-ups** is enabled;
-
-4. downloads the APK from the release with an animated in-app progress banner;
-
-5. verifies the SHA-256 checksum when the matching release checksum is present;
-
-6. automatically opens Android’s package installer as soon as verification completes; and
-
-7. on Android 8+, opens the per-app install permission screen when needed and resumes installation automatically after the user returns with permission granted.
-
-
-
-The **Automatic update pop-ups** preference is enabled by default and is stored locally. Disabling it does not disable update checks; it only suppresses the automatic prompt. Manual checks remain available from **Updates**.
-
-
-
-Use **Updates → Change update repository** to correct an older build's source with an `owner/repository` value or GitHub repository URL. The selection persists. For private releases, save the matching `GITHUB_TOKEN_<OWNER>` variable (or one unambiguous `GITHUB_TOKEN` variable) in **Variables**. The existing encrypted variable store is reused; credentials are sent only to the HTTPS GitHub API, and private APK/checksum downloads use the release-asset API. Missing repositories, expired tokens, rate limits and unpublished releases now have actionable messages.
-
-
-
-Version `3.0.11` is stable and upgrades earlier `3.0.0-alpha` builds when signed with the same key. Releases are marked Stable/Latest in GitHub and APK asset names use AetherPort.
-
-
-
-The default update repository can also be overridden at build time with:
-
-
+| Target | Requirements | Guide |
+| --- | --- | --- |
+| **Windows x64** | Visual Studio C++ desktop tools, Windows SDK, CMake, PowerShell and TDLib | [Dependencies and build](docs/GUIDE.md#dependencies-and-build) |
+| **Android** | Java 17, Android SDK 36, build tools 36.0.0, NDK 28.2.13676358 and ABI-matched TDLib | [Local Android build](docs/ANDROID.md#local-build-on-linux) |
+| **macOS arm64** | Apple Silicon, Xcode, CocoaPods, CMake and Node.js 24 | [macOS installer build](#macos-installer-build) |
+
+### macOS installer build
+
+Run on an Apple Silicon Mac with the Xcode command-line tools selected.
 
 ```bash
-
-./gradlew assembleDebug -PupdateGithubRepository=owner/repository
-
+flutter config --enable-macos-arm64-only
+flutter pub get --enforce-lockfile
+npm --prefix cloud/worker ci
+npm --prefix cloud/worker run bundle:app
+bash tool/build-tdlib-macos.sh
+flutter build macos --release --no-pub
+bash tool/package-macos.sh
 ```
 
+The installer and SHA-256 checksum are written to `dist/macos/`. The build uses ad hoc application signing by default and produces an unsigned installer. For Developer ID distribution with an unlocked signing Keychain, set `MACOS_APPLICATION_IDENTITY`, `MACOS_INSTALLER_IDENTITY`, and `MACOS_NOTARY_PROFILE` when running the packaging script.
 
+---
 
-For actual in-place updates, every installed APK and future update APK must use the **same signing key**. Configure the persistent release-signing secrets below before relying on automatic updates across GitHub Actions runs. Debug APKs created by different runners are not a stable update-signing strategy.
+<a id="publishing"></a>
 
+## 📦 Publishing
 
+Android, Windows, and macOS build independently in GitHub Actions. The stable publisher verifies Android and Windows artifacts from the same trusted `main` commit. It can add an optional Android ABI or the Apple Silicon package when a matching build is available.
 
-## E-Hentai browsing
+For app changes, bump the version, match it in `cloud/worker/wrangler.toml`, update [CHANGELOG.md](CHANGELOG.md), and regenerate the bundled notes with `python3 tool/release-notes.py --write`. Use the same retained Android signing identity for upgrades and configure the [Telegram build secrets](docs/TELEGRAM_BUILD.md) for distributable builds. See the [release pipeline](docs/RELEASE_PIPELINE.md) and [updater guide](docs/UPDATES.md).
 
+---
 
+<a id="troubleshooting"></a>
 
-Open **E-Hentai** from the navigation drawer. The native catalogue
+## 🩺 Troubleshooting
 
-uses a black background, orange controls, and portrait covers that adapt to window width and text size.
+| Problem | What to check |
+| --- | --- |
+| Empty Telegram Library | Check Telegram sign-in, channel access and selection. Pull down to refresh or retry from Browse. |
+| Missing lyrics or the wrong match | Check the song title and artist, try the lyrics fallback, or import an .lrc file. |
+| Translation stalls | Check the selected language pair, provider availability, and DeepL key and quota if applicable. |
+| Spectrum or Visualizer stays blank | Check that a song is playing, that output capture is available, and that the platform WebView is up to date. |
+| A video is grouped under the wrong edition | Use **Change title** in Video Library and choose the matching catalogue entry. |
+| APK update fails | Check that the APK matches your device architecture and the signed app you already have installed. |
+| Windows portable app fails to launch | Extract the whole ZIP and check the Visual C++ x64 runtime. |
 
-**Popular** shows the site's popularity-ranked list; **Latest** shows recent
+Report a problem with the app version, platform and reproduction steps. Remove login codes, API secrets and private Telegram details from attachments. [GitHub Issues](https://github.com/Chowdhury-Siam/Auralis/issues)
 
-results. Use the search icon to search titles and tags, the grid icon to toggle
+---
 
-between covers and a list, and the menu to refresh or open **Account & access** for sign-in/access checks.
+<a id="project-status"></a>
 
-Use the bottom tabs to move between **Browse**, **Library**, and **Downloads**;
+## 🚧 Project Status
 
-Library can continue directly in the native reader. Your tab scroll position
+Auralis is under active development. See the [changelog](CHANGELOG.md) for version history and [verification notes](docs/VERIFICATION.md) for test coverage and device checks. The app focuses on Telegram music and video, including offline copies managed by Auralis.
 
-is restored when returning to a saved tab.
+---
 
+<a id="developers"></a>
 
+## 👩‍💻 Developers
 
-**Filter** lets you choose categories, language, uploader, minimum rating, and
+| Path | Responsibility |
+| --- | --- |
+| `lib/app.dart`, `lib/app_popups.dart` | Navigation, settings, Music Library, and shared dialogs and menus |
+| `lib/player.dart`, `lib/lyrics*.dart` | Audio playback, queue, lyrics, and translation |
+| `lib/telegram/` | TDLib transport, library indexing, streaming, and metadata |
+| `lib/telegram_video_view.dart`, `lib/video_playback*.dart` | Video Library, playback, and controls |
+| `lib/music_visualizer*.dart`, `assets/visualizer/` | Output capture, Spectrum, and the visualizer |
+| `test/`, `tool/`, `.github/workflows/` | Tests, build tools, and release automation |
 
-minimum/maximum page counts. Apply reloads the selected mode; Cancel keeps the
+---
 
-current filters; Reset clears the draft and Clear removes all applied filters
+<a id="license"></a>
 
-and the search. Latest sends filters to the website and offers **Load more**
+## 📜 License
 
-as an accessible fallback when a next-page cursor exists. Scrolling near the
+Original Auralis code and procedural artwork are licensed under **AGPL-3.0-or-later**. Third-party libraries retain their own licenses. See [LICENSE](LICENSE), [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), and the [upstream audit](docs/UPSTREAM_AUDIT.md).
 
-end loads the next results automatically. Pull down to refresh without clearing
-
-the visible covers; failed refreshes keep the current results. Popular filters the current ranked list using
-
-batched official gallery metadata, retaining that order. Its search supports
-
-words, quoted phrases, and excluded words across titles/tags; use Latest for
-
-the website's full search syntax or results outside the popular list.
-
-
-
-Tap a cover to open native gallery details with a portrait cover, title,
-
-author, metadata, grouped tags, category, library/refresh/download actions,
-
-one **Chapter** row, download/pause controls, and an orange **Start/Continue**
-
-button. Download saves all pages in that chapter. The description can collapse.
-
-**Account & access** in the menu opens the original website for sign-in or
-
-access checks. Refresh the native catalogue/gallery after completing an access
-
-check. This secondary view is separate from native browsing and reading. Login cookies
-
-are reused for gallery requests and never forwarded to image-host domains.
-
-
-
-The website view retains search, back/forward, home, reload/stop, pinch zoom,
-
-and **Open in browser**. Android Back traverses website history before leaving
-
-that view.
-
-
-
-The fullscreen reader supports **Manga (right to left)**, **Left to right**,
-
-and **Vertical scrolling**. Pinch or double-tap to zoom, tap to show/hide
-
-controls, and use the page slider or previous/next buttons to move around.
-
-Reading progress and the selected reading mode are remembered locally.
-
-
-
-The catalogue begins loading on app launch. While **Browse** is visible, the first six gallery indexes are warmed in the background without adding them to History or Library. Opening a gallery publishes its metadata after the first index response instead of waiting for every thumbnail index. Missing page links are resolved on demand and persisted for later visits. First-time network access still takes time; warmed gallery details can open from local metadata.
-
-
-
-Opening gallery details automatically caches the current/resume page and the next **20 pages**. Reading advances that window, including slider jumps and vertical reading. Preloading is cancelled when leaving the screen, reuses validated image transfers, and stops on access, network or image-limit errors. Page locks prevent duplicate transfers while allowing the foreground page to load alongside another background page. This is preview caching, separate from permanent offline downloads.
-
-
-
-
-
-Open **Library** for saved galleries and **Downloads** for offline progress
-
-from the bottom navigation or drawer. **Library → History** lists visited galleries in recent order. A gallery's overflow menu provides **Delete history** (clears its visit and reading progress) and **Remove from library** (removes its saved flag). **Delete all history** is available in the Library overflow menu with confirmation. These actions preserve offline downloads; **Remove downloads** remains separate. Tapping a download notification opens
-
-Downloads. Gallery downloads use a foreground service and a
-
-notification, continue when the app is backgrounded, and can be paused. Resume
-
-skips completed pages, including after an app restart. Successfully downloaded
-
-pages and metadata live in app-private persistent storage. Browsing/reader
-
-previews use a separate size-limited cache; these are not counted as completed
-
-offline downloads. Fully downloaded galleries can be read without internet.
-
-
-
-Interrupted pages remain temporary until their complete response has been
-
-received and verified as an image. Errors and quota responses stop the affected
-
-download; image-limit errors pause the queue. Android service time limits or
-
-process termination leave completed pages available for manual resume. The
-
-gallery screen can remove downloaded pages while preserving the saved gallery
-
-and reading progress.
-
-
-
-Loading failures provide retry and website/browser access. External web links
-
-tapped by the user open in the system browser. The Telegram bot, its credentials,
-
-uploads, and watcher are not bundled. Site archive links remain website actions;
-
-the native **Download gallery** action saves pages for offline reading.
-
-Website availability, account restrictions, and image limits remain in effect.
-
-
-
-The implementation follows the supplied Aniyomi reference's details / continue
-
-reading / reader / downloads flow using AetherPort's existing Compose and OkHttp
-
-stack. jsoup handles gallery HTML parsing; the Aniyomi app itself is not embedded.
-
-
-
-### Gallery verification
-
-
-
-`tools/verify_source.py` checks navigation, safe WebView settings, atomic storage,
-
-download interruption handling, service declarations, and reader wiring.
-
-`GalleryParserTest` exercises synthetic HTML, page numbers, cover/metadata
-
-parsing, URL validation, image-host restrictions, and quota/error responses.
-
-`GalleryCatalogTest` checks both feed URLs, encoded filters, pagination cursors,
-
-thumbnail/compact layouts, ranked Popular filtering, empty results, and invalid
-
-filter values, and automatic-paging guards. `GalleryPrefetchTest` checks the 20-page window and history clearing; `UpdateSourceTest` checks repository normalization and credential host boundaries. Existing CI
-
-runs these tests with `testDebugUnitTest` and Android lint before creating an APK.
-
-
-
-On a device, check distinct Popular/Latest results, search, each filter and
-
-reset/cancel, grid/list toggling, automatic loading, pull-to-refresh (including
-
-failure recovery), all three bottom tabs, sign-in followed by refresh, and
-
-small-screen/large-font layouts. Also check all three reading modes, zoom plus page
-
-swiping, pause/resume, restart recovery, and reading a completed gallery with
-
-airplane mode enabled. Notification permission is requested when starting a
-
-download on Android 13+; declining it does not prevent the foreground service.
-
-
-
-## Google OAuth / token.pickle
-
-The generator on Android and Windows produces a Python `google.oauth2.credentials.Credentials` pickle compatible with WZML-X. This is an independent implementation of the format and sign-in flow, with the same default scopes as [WZML-X's generator](https://github.com/SilentDemonSD/WZML-X/blob/wzv3/gen_scripts/gen_token_pickle/script.py).
-
-1. In Google Cloud Console, enable **Google Drive API** and **YouTube Data API v3** for the WZML-X preset. Configure the consent screen and add your Google account as a test user if the project is in Testing.
-2. Create an OAuth client of type **Desktop app**, download its JSON, and choose it under **Google** in AetherPort. Android/Web client credentials are not accepted by this generator.
-3. Choose **WZML-X** (Drive plus YouTube), **Drive only**, or **Custom** permissions.
-4. Tap **Generate token.pickle**. A valid saved token is reused; an expired token refreshes automatically. Otherwise, complete sign-in and approve the selected permissions in the system browser. Both the browser and AetherPort must run on the same device for the local callback.
-5. Save **token.pickle** for WZML-X or export **token.json**. The pickle includes the current access token, UTC expiry, refresh token, client ID/secret, and scopes. Google-auth can refresh it after the access token expires.
-
-Exported pickles contain portable credential data rather than private Google-auth runtime objects. This avoids errors such as `No module named google.auth._regional_access_boundary_utils` when a bot uses an older Google-auth release. If you exported a Windows token before version 3.0.22, generate and save a fresh `token.pickle` with the updated app, then replace the bot's old file. Saved credentials are reused, so a new sign-in is usually unnecessary.
-
-The WZML-X preset requests `drive`, `youtube.upload`, `youtube.readonly`, and `youtube.force-ssl` under `https://www.googleapis.com/auth/`. Choose **Sign in again** to select a different Google account or replace a revoked grant. New credentials replace the saved entry only after successful authorization with all selected permissions.
-
-Tokens are cached encrypted using the existing platform credential protection and kept separate from Variables. Generated pickle files are exports; the app never unpickles imported files. Google controls token validity, including testing-mode expiration and revocation. This implementation uses browser callbacks and PKCE, without the obsolete console/OOB fallback.
-
-## GitHub variables
-
-
-
-Example:
-
-
-
-```text
-
-Repository: https://github.com/chowdhury-siam/example
-
-Variable:   GITHUB_TOKEN_CHOWDHURY_SIAM
-
-```
-
-
-
-There is no GitHub token selector on the GitHub publishing page. AetherPort matches the token automatically from the repository owner.
-
-
-
-## Local-data security
-
-
-
-- Staged projects live in app-private storage.
-
-- Saved variable values are encrypted using Android Keystore-backed AES-GCM.
-
-- Google client credentials and generated tokens are not sent to a AetherPort server.
-
-- File access uses Android's document picker rather than broad storage permissions.
-
-
-
-### Back up credentials
-
-
-
-In **Variables → Credentials**, choose **Export credentials**, create a backup password (at least 12 characters), and save the `.aetherbackup` file through the Android file picker. This exports all variables, including saved repository entries, in a password-encrypted file, not in plaintext. To restore, choose **Import credentials**, select the same file, and enter the original password. Existing names are skipped unless **Replace matching variables** is selected. Passwords cannot be recovered if lost. Keep backup files and passwords separate and private. Normal local credential storage remains encrypted with Android Keystore.
-
+<p align="center"><sub>Your music. Your space.</sub></p>
