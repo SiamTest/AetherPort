@@ -1,394 +1,1781 @@
-## Android 3.0.29 — Hugging Face clone request compatibility
+# Auralis changes
 
-- Reproduce the actual failure against the public SiamReal/GateStream Space: native Git succeeds; JGit fails during protocol-v2 ls-refs because gzip POST requests receive an empty HTTP 200 body. An equivalent uncompressed request returns the expected refs.
-- Send JGit's buffered Hugging Face requests uncompressed with the correct Content-Length using a per-transport JDK HTTP connection factory. Keep normal TLS verification, proxies, credentials, response handling and large uncompressed streaming requests.
-- Apply the factory to the shared publishing/download clone path and to pushes. Restrict it to the huggingface.co host; keep normal GitHub behavior, per-file commits, attribution and non-forced pushes.
-- Validate a live read-only patched clone against the same Space and native Git's commit. Fourteen targeted tests pass against Android API 36, including a local protocol-v2 server that reproduces the empty-gzip-response error and verifies uncompressed clone and push recovery.
-- Full Gradle build/lint and live authenticated publishing remain unverified here; Android Gradle plugin resolution is unavailable. Windows remains 3.0.27.
+## 0.1.433
 
-## Android 3.0.28 — Interrupted Git transfer recovery
+- Float the collapsed Video Library menu over the catalogue and reclaim the space above the posters.
 
-- Build correction: replace the JDK-only com.sun HTTP test server with MockWebServer 4.12.0, matching the existing OkHttp version. Add it only to testImplementation; app runtime behavior is unchanged.
-- Confirm the old fixture fails with unresolved sun against Android API 36 boot classes and no JDK classes. Compile the corrected repository helpers/tests against that same API 36 classpath; all 12 tests pass with the jdk.httpserver module unavailable. Full Gradle test/lint validation here is blocked by Android Gradle plugin resolution.
-- Retry an interrupted clone once from a clean temporary directory, for GitHub publishing, Hugging Face publishing and Hugging Face ZIP downloads.
-- Retry an interrupted push once using the same commits and normal fast-forward checks. A lost success response can resolve as up to date without creating duplicate commits.
-- Set a 120-second transport timeout; retain server rejection details and nested error messages while redacting access tokens.
-- Never retry authentication, permission or server validation rejections. Windows remains 3.0.27.
-- Validation: 12 targeted JVM tests pass (including truncated smart-HTTP responses, lost push-success acknowledgement, per-file commits and metadata compatibility), plus source and stable-release script checks.
-- The screenshot does not include a stack trace, so it cannot identify the original failing transfer step. This change covers interrupted-transfer recovery and makes persistent failures diagnosable; a live Android/Hugging Face verification is still needed.
+## 0.1.432
 
-## Android 3.0.27 / Windows 3.0.27 — Hugging Face Space metadata compatibility
+- Add an Apple Silicon macOS installer with bundled Telegram and playback libraries.
+- Store macOS credential encryption keys in the user's Keychain.
 
-- Normalize the known rejected decorative stars ✦ and ✧ to the supported emoji ✨ only in the top-level emoji field of a staged Space README's closed YAML metadata block.
-- Preserve the source ZIP, GitHub uploads, nested READMEs, body text, valid emojis, quotes, comments, UTF-8 BOM and line endings. This is a narrow compatibility fix, not a general YAML or emoji validator.
-- Strip ANSI terminal formatting and hyperlinks from Windows Git errors before truncating and redacting tokens, so server rejection messages remain readable.
-- Add local Git publish checks for Hugging Face versus GitHub, repeat-publish idempotence and unchanged ZIP bytes, plus metadata and error-cleanup regression coverage.
-- Reference: https://huggingface.co/docs/hub/en/spaces-config-reference (Space configuration lives in root README.md YAML; the emoji field accepts emoji characters).
+## 0.1.431
 
-## Android 3.0.26 — Keep Google OAuth callbacks active in Chrome
+- Move large Video Library catalogue grouping, title matching and ordering to a dedicated isolate.
+- Apply refresh changes to affected catalogue entries while keeping existing collections visible and retaining unaffected collection details.
+- Reuse cached AniList relationships across channels and apply metadata changes in batches.
+- Limit artwork memory use and offscreen decoding while keeping downloaded artwork cached on disk.
 
-- Start a non-exported foreground short service and wait for readiness before opening the Google consent browser, so Android does not freeze the local callback listener as cached activity work.
-- Stop the service on callback, denial, browser-launch failure, timeout or cancellation; retain a safety stop below Android’s three-minute service limit and never restart a stale sign-in.
-- Bound the callback wait to 150 seconds, allow queued browser connections, skip idle preconnections, and consume bounded HTTP headers before sending the completion response.
-- Preserve Desktop credentials.json, PKCE, state validation, encrypted token reuse/refresh and portable token.pickle export. Windows remains 3.0.26.
-- Add real-socket regression checks for idle preconnections, full browser responses and incomplete-request timeouts. A physical Android/Chrome sign-in still needs device verification.
+## 0.1.430
 
-## Android 3.0.25 / Windows 3.0.26 — Hugging Face hidden-email fallback
+- Follow indirect AniList franchise relationships and retry transient lookup failures while retaining cached metadata.
+- Keep renamed collections and custom artwork eligible for franchise grouping while respecting explicit splits and assignments.
+- Keep the Video Library open during refresh, parse larger Telegram batches off the UI isolate, and reuse catalogue ordering and artwork.
 
-- Handle the observed fine-grained whoami response that identifies the token owner while omitting both email and emailVerified.
-- Use the authenticated username’s Hub-supported no-reply address when personal email is absent, preserving profile attribution without asking for another token or manually entered email.
-- Keep an API-supplied valid email unchanged, reject explicitly unverified accounts and malformed supplied email, and retain authentication and repository permission checks.
-- Update Check token to show Hub no-reply fallback while keeping missing verification status marked Not returned.
-- Test the hidden-metadata profile and actual local Git commits against a harmless bare repository; no live account credentials or remote publishing are used.
-- Reference: https://github.com/huggingface/hub-docs/issues/259 (Hub maintainer confirmation of profile-linked no-reply addresses). Historical attribution can change if the account username is renamed.
+## 0.1.429
 
-## Android 3.0.24 / Windows 3.0.25 — Optional Hugging Face verification metadata
+- Restyle video controls with separate translucent transport buttons, a media details strip, and a more visible seek bar.
 
-- Fix the reproduced publishing rejection when whoami-v2 omits emailVerified: missing/null now means unknown, rather than an unverified account.
-- Retain the authenticated personal account and valid account-email requirements, reject explicit false or malformed verification flags, and preserve real account commit attribution.
-- Keep Windows Check token diagnostics honest: an omitted status remains Not returned, never Yes.
-- Add regression coverage for omitted/null verification, explicit false and missing/invalid account email. No tokens, private email addresses or live publishing credentials are included in tests.
+## 0.1.428
 
-## Windows 3.0.24 — Hugging Face token diagnostics
+- Minimize the Mixed Media Library header as you scroll down and reopen it from the top-right menu.
 
-- Add Check token beside the publishing token selector, available without selecting a ZIP or publishing.
-- Show the authenticated username, token role, email verification status and commit-email availability without displaying the secret or personal email.
-- Replace the ambiguous verify-email error with separate messages for rejected tokens, invalid identity, unverified email and missing profile fields.
-- Keep verified-email commit attribution and repository write checks; do not bypass authentication or fabricate account email addresses.
-- Cover a verified fine-grained profile, incomplete profiles, rejected tokens and the UI callback with offline tests. Android remains at 3.0.23.
+## 0.1.427
 
-## Android / Windows 3.0.23 — Auralis-inspired interface
+- Simplify the Mixed Media Library header and open Uncategorized directly from the toolbar.
 
-- Match SiamTest/Auralis's charcoal surfaces, soft violet accents, muted text, rounded shapes and compact type hierarchy.
-- Restyle native fields, action buttons, cards, navigation and dialogs across publishing, Google credentials, Variables, Updates and the Android gallery.
-- Use a consistent dark appearance and readable system-bar icons on Android. Keep menu-button-only drawer opening, instant gallery auto-advance and stable reader image sizing.
-- Give Windows rounded panels, buttons and filled fields while retaining native keyboard controls and existing callbacks.
-- Preserve saved credentials, OAuth generation, publishing, gallery downloads and update behavior.
+## 0.1.426
 
-## Windows 3.0.22 — Older-bot token.pickle compatibility
+- Choose AniList, TMDB, or both metadata sources and an organization mode when selecting a video channel. Edit the saved choices from the Library’s channel organization button.
 
-- Stop exporting private Google-auth runtime objects, fixing missing google.auth._regional_access_boundary_utils errors in older bot environments.
-- Preserve credentials, expiry, scopes and the encrypted token cache; existing saved credentials can generate a replacement pickle without a new sign-in.
-- Regression-test the exported class references and verify unpickle/refresh against Google-auth 1.35.0, 2.23.4, 2.38.0 and 2.62.0. Android remains at 3.0.22 and already uses the portable format.
+## 0.1.425
 
-## Android 3.0.22 / Windows 3.0.21 — WZML-X Google token generator
+- Hide release tags such as [1080p BDRip] from Mixed Media episode titles when season metadata is unavailable.
 
-- Rework Google token generation with WZML-X Drive and YouTube scopes, Drive-only and custom presets, Desktop client file selection and a separate Generate action.
-- Reuse valid encrypted cached credentials; refresh expired tokens or explicitly sign in again. Preserve saved tokens when authorization fails.
-- Export complete Python Google credentials with access token, UTC expiry and refresh credentials; retain token.json export.
-- Validate Google endpoints and callback state, ignore unrelated callback requests, and use browser OAuth with PKCE without the obsolete console fallback.
-- Add offline OAuth lifecycle and callback tests and real Python unpickle/refresh compatibility checks for the Android serializer.
+## 0.1.424
 
-## Android 3.0.21 — Stable reader image sizing
+- Select multiple episodes in Uncategorized and merge them into an existing or new collection.
+- Group anime seasons, films, and specials using AniList titles and relationships, including franchises whose editions have different names.
 
-- Keep the reader viewport full-screen while opening galleries or showing and hiding controls, preventing fit-to-screen images from appearing to zoom automatically.
-- Overlay reader controls instead of resizing the image area; exclude system-bar insets from the immersive reader.
-- Initialize zoom and pan separately for each gallery. Manual pinch and double-tap zoom remain available.
-- Windows remains at 3.0.20.
+## 0.1.423
 
-## Android 3.0.20 — Long-press gallery reader
+- Group numbered episodes, compact season labels, and OVAs into their series in Mixed Media. Recognize bracketed series names when consecutive episodes confirm them, and keep numbered films individually selectable under their parent collection.
 
-- Long-press a cover on the E-Hentai browse page to open the image reader directly, starting at the first page. Works in grid and list views, including Popular, Latest and search results.
-- A normal tap continues to open gallery details.
-- Windows remains at 3.0.20.
+## 0.1.422
 
-## Android 3.0.19 — Instant gallery auto-advance
+- Keep the Video Library responsive during reload. Prevent long release tags from stalling title parsing and group related titles after all Telegram pages arrive.
 
-- Switch automatic gallery pages and vertical scroll steps immediately, without a swipe animation.
-- Preserve the configured timer, image loading checks, pause behavior and manual navigation.
-- Windows remains at 3.0.20.
+## 0.1.421
 
-## Android 3.0.18 — Menu button drawer opening
+- Keep the Mixed Media Library poster grid steady while dragging or using the mouse wheel. Apply catalogue updates after scrolling settles and size poster decoding for the display.
 
-- Open the navigation drawer only from the three-line menu button. Swiping across a screen no longer opens it.
-- Keep swipe-to-close available after opening the drawer.
-- Windows remains at 3.0.20, including the publishing branch fix.
+## 0.1.420
 
-## Windows 3.0.20 — Publishing branch fix
+- Group an anime's seasons and identifiable films and specials under one card in Mixed Media. Keep the seasons and editions selectable inside the card, and preserve unrelated titles and manual collections.
 
-- Publish to empty repositories and create missing branches from the remote default branch.
-- Preserve per-file commits, account attribution, branch history and non-force pushes.
-- Android remains at 3.0.17.
+## 0.1.419
 
-## Windows 3.0.19 — Hidden Git operations
+- Stop pull-down stretching in the What's new popup while keeping release notes scrollable and other popups unchanged.
+- Sync existing and new artist merges and undo actions between devices on the same account.
 
-- Run Git commands without terminal pop-ups during publishing and Hugging Face downloads, retaining per-file commits and the direct-publish flow.
-- Android remains at 3.0.17.
+## 0.1.418
 
-## Windows 3.0.18 — Direct publish
+- Use the same release-tag cleanup for video names, catalogue grouping, and metadata searches.
 
-- Selecting a GitHub or Hugging Face repository starts publishing without the extra confirmation dialog. The publish form retains its file-replacement notice.
-- Android remains at 3.0.17.
+## 0.1.417
 
-## 3.0.17 — One commit per changed file
+- See the changes from every release between your installed version and an available update.
 
-- GitHub and Hugging Face ZIP publishing creates one commit for each added, modified or deleted file, then pushes the complete batch once.
-- Skip unchanged files. Each commit uses the entered message followed by the filename and retains the verified token owner's author and committer identity.
-- Process deletions first so file/directory replacements remain separate changes. A renamed file produces a deletion commit and an addition commit.
-- Report the number of commits and stop before pushing if the batch cannot be completed. Android reports rejected pushes as failures.
-- Add 50-file and file/directory replacement tests for Android and Windows, including unusual filenames and unchanged-file checks.
-- Advance Android to 3.0.17 (versionCode 3000033) and Windows to 3.0.17; preserve the thumbnail improvements and both build workflows.
+## 0.1.416
 
-## 3.0.16 — Faster gallery thumbnails
+- Drain background lyrics writes before removing their temporary test storage.
+- Make Mixed Media playback and catalogue cleanup deterministic in widget tests while keeping real socket and offline artwork coverage.
 
-- Start catalogue and thumbnail requests without waiting for saved-library scanning.
-- Prefetch up to 12 nearby covers in batches of three on entry and while scrolling, using the existing validated disk cache instead of opening full gallery indexes.
-- Share one download per cover URL without allowing duplicate requests to occupy network slots; retry an interrupted thumbnail once.
-- Cancel speculative downloads on navigation, continue past individual broken covers, and stop background batches on service image limits.
-- Keep full reader-page prefetch in the reader so catalogue and details covers get network capacity first.
-- Preserve both platform projects and workflows; Windows remains at 3.0.16.
-- Advance Android to 3.0.16 (versionCode 3000032).
+## 0.1.415
 
-## 3.0.15 — Delete original ZIPs from the project chooser
+- Open Mixed Media Library search with the same magnifying-glass button, search field, and Cancel controls as Browse.
 
-- Add a delete button to each ZIP entry in the GitHub/Hugging Face centered picker, with a separate confirmation dialog.
-- Permanently delete the original ZIP from the configured Download folder or SAF document tree, rather than just removing its UI entry.
-- Check write permissions and report deletion failures without hiding the file; guard direct Download deletion against files outside Download, directories, and path traversal/symlinks.
-- Refresh available ZIPs after deletion, automatically falling back to the newest remaining ZIP when the selected ZIP was removed.
-- Preserve the efficient, centered, virtualized ZIP chooser and existing publishing flows.
-- Advance Android app to 3.0.15 (versionCode 3000031).
+## 0.1.414
 
-## 3.0.14 — Portable encrypted credential backups
+- Use the same season and edition dropdown in Mixed Media and Single Series, with matching artwork, episodes, and playback queues.
 
-- Added password-protected export and import to Variables > Credentials, using Android's file picker.
-- Includes all saved credential and repository variables; variable names and values are encrypted with PBKDF2-HMAC-SHA256 (210,000 iterations) and AES-256-GCM.
-- Import validates the complete backup before changing data, skips existing names by default, and can replace matches when explicitly selected.
-- Original Android Keystore-backed storage remains unchanged; backup passwords are never stored in app preferences.
-- Added a focused cryptographic round-trip and corruption regression test.
+## 0.1.413
 
-## 3.0.13 — Unified Material 3 Expressive gallery theme
+- Group bare episode numbers and SP specials under their series in Mixed Media.
+- Join automatic anime collections that share a confirmed AniList title or alias.
 
-- Remove the gallery-specific orange/gray theme and reuse AetherPort's green Material 3 color tokens on every native E-Hentai screen.
-- Bring gallery catalog grid/list into the same expressive card layout as the rest of the application; align the catalog, library and gallery-detail top bars.
-- Use shared surface colors for gallery navigation, embedded browser controls and image-reader chrome, with correct foreground contrast in light and dark mode.
-- Remove the redundant nested scroll container in gallery filters for smoother interactions.
-- Keep E-Hentai website content under the website's control; the in-app chrome uses the app theme.
+## 0.1.412
 
-# Changelog
+- Keep Mixed Media scrolling steady by preserving the poster grid during scrolls and applying title updates when scrolling stops.
+- Match more anime using caption titles, alternate names, episode markers, and release years. Retry temporary lookup failures and let matching continue while artwork downloads.
 
-## 3.0.12 — Kotlin compilation fix
+## 0.1.411
 
-- Corrected a misplaced `private set` in `AetherPortViewModel.kt` that caused `compileDebugKotlin` to fail with `Expecting member declaration` at line 68. Renamed the visibility mutation method to avoid a generated JVM setter signature clash.
-- Added a source regression guard for the ViewModel's property accessors. Kept navigation, ZIP picker behavior, credentials and all publishing features unchanged.
-- Advanced Android version to `3.0.12` (code `3000028`).
+- Move the Mixed Media channel name, search, shortcuts, media type, and sort controls into the Library header.
 
-## 3.0.11 — GitHub startup and smooth ZIP picker
+## 0.1.410
 
-- Removed the redundant Home destination; GitHub is now the app start destination and the first navigation drawer item.
-- Rebuilt the project ZIP picker using a directly bounded, centered Dialog. Only its lazy list scrolls; the title/actions stay in place and previously clipped options are visible after scrolling.
-- Replaced per-item animated ElevatedCards with lightweight clickable Surfaces and stable keyed lazy rows, retaining selected ZIP highlighting and newest-first behavior.
-- Pause periodic Download scans while the project picker is open; reduce foreground background scans from 2 to 10 seconds elsewhere. Opening the chooser still refreshes immediately.
-- Updated source regression checks and version metadata; no storage, credentials, or publishing changes.
+- Keep Mixed Media posters and Telegram thumbnails available in Video history after restarting, including offline.
+- Recover artwork for existing history from saved metadata or the original Telegram thumbnail when available.
 
-## 3.0.10 — Centered ZIP picker and version-aware verification
+## 0.1.409
 
-- Replaced the dropdown ZIP picker with a centered, scrollable Material 3 dialog for GitHub and Hugging Face. ZIP ordering, auto-newest selection, timestamps and folder settings are preserved.
-- Updated source and mock-release verification to derive versionName and versionCode from Gradle rather than expecting the previous release. Prevents CI failures caused by stale hardcoded version assertions.
-- Android version remains `3.0.10` (code `3000026`) for the verification-only follow-up.
+- Sync TMDB API tokens and removals with your other devices using the existing sync encryption passphrase.
+- Refresh movie and TV metadata when a TMDB token is saved or received.
 
-## 3.0.9 — Failure-only publish notifications
+## 0.1.408
 
-- Publishing to GitHub or Hugging Face no longer shows a success notification or commit-status card after a successful push or a no-changes result.
-- Failed publishes still display their error details and diagnostic log in an error-styled status card; unexpected exceptions remain visible.
-- Successful Hugging Face ZIP preparation and Google credential generation now surface their follow-up save actions without an extra success message.
-- Added Kotlin regression coverage for successful, unchanged and failed operation feedback. Android app version `3.0.9` (code `3000025`).
+- Ignore leading list numbers in video titles, catalogue grouping and metadata searches.
 
-## 3.0.8 — Automatic ZIP wrapper detection and simpler publishing
+## 0.1.407
 
-- Automatically detects and removes one outer ZIP wrapper directory during GitHub and Hugging Face publishing, ignoring common archive metadata such as `__MACOSX` and `.DS_Store`. ZIPs with files directly at the root keep their original layout.
-- Preserves conventional project directories such as `src/`, `app/` and `.github/` if they are the sole top-level entry, avoiding accidental flattening of meaningful paths. Never unwraps more than one level. Invalid or content-empty ZIPs fail before pushing.
-- Removed the **Remove one outer wrapper folder** toggle and **Target path (optional)** field from both publish screens. Publishing always targets the repository root; existing branch, message, credentials and ZIP selection remain unchanged.
-- Added JVM regression tests for wrapped/flat/mixed ZIPs, ignored artifacts, legitimate single-directory projects and empty sources. Android app version `3.0.8` (code `3000024`).
+- Give single-video movies larger artwork and playback details in the header, with video actions in the menu.
+- Try an alternate catalogue when a confident movie or anime match lacks artwork, retry temporary download failures, and cache Telegram thumbnails for use when catalogue artwork is unavailable.
 
-## 3.0.7 — Simplified Home and repository names
+## 0.1.406
 
-- Replaced the Home dashboard, statistics and feature cards with a centered welcome message. App sections remain accessible through the navigation drawer; no functionality or saved data is removed.
-- Hidden `GITHUB_REPOSITORY_*` and Hugging Face variable keys in the repository chooser and saved-repositories editor. Repository paths are still shown, and internal keys are retained for correct selection, editing and deletion.
-- Advanced Android version to `3.0.7` (code `3000023`) and updated source/release verification rules.
+- Press and hold an Uncategorized video to open Find a title and assign the chosen title to that video.
 
-## 3.0.6 — Smoother lists and automatic ZIP selection
+## 0.1.405
 
-- Removed Projects from GitHub/Hugging Face and removed persistent staged-project selection. Publishing still uses safe temporary extraction; all other features and existing account/storage identity are retained.
-- ZIP discovery refreshes in the background every two seconds while a publishing section is visible/resumed. Default selection follows the newest ZIP; manually choosing an older file is respected, with a return-to-newest action. Publishing captures the source before opening the repository chooser.
-- Removing gallery downloads deletes offline/partial files and removes their status entry so the Downloads card disappears. Empty paused/error entries can also be removed; metadata, library and history remain. Counts recover after partial deletion failures, and pausing must complete before removal.
-- Added an 8 MiB decoded-cover cache and cached gallery identity/ZIP mappings and filtered lists. Avoided repeated user-agent initialization and layout animations on frequently updating cards; existing spring navigation, presses, dialogs and expanding controls remain.
-- Added executable tests for automatic/manual ZIP selection, Downloads visibility and actual file removal/failure handling. Stable version code is `3000022`. Device performance verification remains outstanding.
+- Use TMDB for movie and TV metadata, and keep AniList as the first source in automatic anime matching.
+- Find movies and series by title, IMDb ID or link, or TMDB link. Set the TMDB API Read Access Token in Library settings.
 
-## 3.0.5 — Direct Download folder access
+## 0.1.404
 
-- Added **Settings → Use Download** to read ZIPs directly in the primary Download folder for GitHub and Hugging Face. Android 11+ opens the native All files access grant; Android 8–10 uses runtime storage permission. No root or subfolder is required.
-- Persisted the source choice, retained picker-selected folders, and refreshed lists on return/open/manual refresh. Denied permissions preserve the prior selection; revoked access has a recovery message. Settings explains the broader Android permission before requesting it.
-- Only readable, top-level ZIPs are included and sorted newest first. Files outside Download, symlink escapes, nested ZIPs and other file types are excluded; source archives stay untouched and the existing private extraction/size/path checks are reused.
-- Added a filesystem regression covering enumeration, ordering, unchanged originals, symlink boundaries, vanished files and missing storage. Stable version code is `3000021`.
+- Give Library films the same detail layout as series, with a large poster, faded backdrop, metadata and playback controls.
+- Cache catalogue posters and backdrops in the background and keep downloaded artwork available offline after restarting.
 
-## 3.0.4
+## 0.1.403
 
-- Applied Material 3 Expressive principles using stable Compose components: mint/cyan and gallery-orange color roles, stronger typography, varied rounded/asymmetric shapes, and consistent spacing.
-- Added spring-based navigation and tab transitions, interruptible press/selection feedback, button shape changes, dialog entry, and expanding gallery/search/reader controls. Compose animations honor Android's animator duration scale, including disabled animations.
-- Bounded forms/details/library on wide windows; overview cards gain columns when space allows. Gallery columns follow available width and font scale. Header content stacks and action/filter chips wrap on narrow windows.
-- Long dialog content scrolls, forms accommodate the keyboard, fixed-width gallery actions are removed, and reader status stays compact. Existing publishing, account, gallery preload/download, and update behavior is retained.
-- Added phone/tablet/landscape/large-font component previews and responsive-layout boundary/sweep tests. Version code is `3000020`.
+- Sort Mixed Media collections by either title direction, date added, release year, rating, video count, or watching progress.
+- Use TMDB for movie metadata with a saved API Read Access Token. Movie-only searches skip the TV catalogue.
 
-## 3.0.3 — Saved repositories and ZIP folders
+## 0.1.402
 
-- Variables now has Credentials/Repositories tabs. Save, edit or remove GitHub repositories and Hugging Face Spaces once; repository values reuse encrypted variable storage and are validated/normalized. Existing generic repository variables are supported.
-- Removed repository text fields from GitHub Publish, Hugging Face Publish and Hugging Face Download. The action button opens a centered saved-repository chooser; selecting a target performs the requested action, with an empty-state link directly to repository management.
-- Added Settings via the app-bar gear for a persisted, read-only Project ZIP folder. Direct-child ZIPs appear newest first in both publishers, with deterministic date ties and automatic/manual refresh. Old staged projects remain available.
-- Removed Choose ZIP/upload cards. Publishing validates the source is still in the selected tree, safely extracts it to temporary private staging and cleans that copy after the operation. Original ZIPs are never deleted. Lost folder access has a recovery message.
-- Stable version `3.0.3`, code `3000019`; account commit attribution, gallery features, existing storage and the stable/Latest release workflow are retained.
+- Organize Telegram video channels automatically or choose Single Series or Mixed Media in the Library.
+- Browse searchable poster collections with season and edition groups, watching progress, All Videos, and Uncategorized.
+- Correct collection metadata, move videos, and split or merge collections. Manual edits sync individually across devices.
 
-## 3.0.2 — Account commits and gallery controls
+## 0.1.401
 
-- New GitHub/Hugging Face commits use the account behind the publishing token as author and committer, including when publishing to someone else’s or an organization’s repository. GitHub uses an account-linked no-reply email; Hugging Face uses the verified account email. Failed identity lookup stops publishing instead of falling back to the app name. Existing commits are unchanged.
-- Added reader auto-scroll with a saved 1–60 second interval and immediate pause. Paged modes advance one image; vertical mode scrolls most of a screen to preserve tall-image reading. It waits for image loading, pauses during zoom/settings/background use, and stops at the end.
-- All gallery download/resume entry points open a centered 1–100% slider with the exact page count before starting. The selection downloads the first pages in reading order, rounds up, persists for resume, skips existing pages and never removes previously downloaded pages. Progress and completion messages reflect the selected count. Cancelling starts no download.
-- Stable version `3.0.2`, code `3000018`; existing app data, six sections and stable/Latest release automation are retained.
+- Search TV series and films in one Cinemeta catalogue by title, IMDb ID, or IMDb link.
 
-## 3.0.1 — Complete service sections
+## 0.1.400
 
-- Grouped GitHub publishing, ZIP importing and staged-project management within GitHub's Publish/Projects tabs.
-- Grouped Hugging Face publishing, ZIP importing, repository downloads and staged-project management within Hugging Face's Publish/Download/Projects tabs. Removed separate app-level Projects and Download routes.
-- Saved each tab's form fields and scroll state when switching tabs or sections. Removed projects/tokens are replaced with an available selection when returning to a form.
-- Kept Google authorization/token exports and E-Hentai browse/reader/library/history/downloads in their existing sections. The drawer still has exactly six entries and the AetherPort logo/theme remains unchanged.
-- Bumped stable version to `3.0.1`, code `3000017`; stable/Latest publishing is retained.
+- Smooth the Windows transition between the mini-player and Now Playing by reusing a small blurred image and pausing updates to the hidden dock.
 
-## 3.0.0 — AetherPort stable
+## 0.1.399
 
-- Rebranded ForgePort to AetherPort across the launcher, app screens, OAuth completion page, update/download messaging, commit identity and release assets.
-- Introduced a mint-and-cyan portal logo with adaptive, round, monochrome and legacy launcher variants; refreshed splash and drawer branding and the Material 3 palette.
-- Reduced the drawer to GitHub, Hugging Face, Google, E-Hentai, Variables and Updates in that order. The workspace uses the same six sections. Staged projects remain accessible from GitHub/Hugging Face; repository ZIP downloads are available within Hugging Face.
-- Changed the version from `3.0.0-alpha15` to stable `3.0.0` with monotonically increased code `3000016`. Stable/Latest release automation now emits AetherPort APKs and `aetherport-update.json`.
-- Preserved applicationId, encrypted storage keys, gallery data and updater repository behavior for existing installations. Added menu/rebrand checks and a stable-after-alpha version regression.
+- Fix a static analysis lint in Telegram video preloading.
 
-## 3.0.0-alpha15
+## 0.1.398
 
-- Fixed update-source selection: Actions builds use their publishing repository, with a persistent repository override in Updates. Private releases use encrypted saved GitHub variables and authenticated API asset downloads; missing source, token and publication errors explain the next step. Only the selected APK’s matching checksum is used.
-- Start catalogue loading on launch and warm the first six gallery indexes while Browse is visible. Gallery details appear after one response; later thumbnail index pages load on demand and remain cached.
-- Automatically cache the resume/current page plus the next 20 on gallery entry and as reading advances. Leaving cancels preloading; page locks permit foreground reads without waiting behind another background image.
-- Added recent History, per-gallery Delete history, confirmed Delete all history, and explicit Remove from library controls. Reading/visit state, saved membership and permanent downloads are independent.
-- Added targeted Kotlin tests and source checks. Version code is `3000015`; the existing stable/Latest GitHub release workflow remains enabled.
+- Organize Settings into searchable groups shared by Music and Video, with direct access to player controls, both caches, accounts, and updates.
+- Choose whether to preload the next video and reduce animations on this device.
 
-## Stable GitHub release workflow
+## 0.1.397
 
-- Successful non-PR builds now create stable GitHub releases and mark them Latest, independent of the application version suffix.
-- Rebuilding an existing tag uploads the assets and clears prerelease/draft flags before marking it Latest.
-- The update manifest now declares `prerelease: false`. Added a local mock check of new/existing release branches and manifest generation, also run by CI.
-- Application version remains `3.0.0-alpha14` / `3000014` because this update changes release automation only.
+- Keep recent Telegram video ranges on disk for resume after reopening Auralis.
+- Preload about ten seconds of the next queued Telegram video as soon as the current player is ready, and retain completed preload bytes across app restarts.
 
-## 3.0.0-alpha14
+## 0.1.396
 
-- Fixed the Kotlin/JVM compilation failure caused by `setAutomaticUpdatePopups(Boolean)` colliding with the generated setter for the delegated `automaticUpdatePopups` property. Renamed the action to `updateAutomaticUpdatePopups` and updated the Switch callback.
-- Preserved preference persistence and the behavior that disabling automatic pop-ups dismisses the current update prompt.
-- Added source regression checks for the non-conflicting action name and UI callback; version code is `3000014`.
+- Use indexed lookups for sync uploads to avoid scanning an account’s entire library for each batch.
+- Skip empty sync pulls and merge playback totals once per sync cycle.
 
-## 3.0.0-alpha13
+## 0.1.395
 
-- Added native Browse / Library / Downloads bottom navigation across the gallery section, with consistent black-and-orange screens and saved tab/scroll state. Library Continue reading opens the native reader directly; download notifications open Downloads.
-- Added pull-to-refresh and automatic near-end loading in both catalogue views. Refresh keeps visible results until new data arrives, and refresh failures keep the current results. Failed pagination stops automatic requests until retried; repeated/empty continuation pages cannot loop indefinitely.
-- Replaced the gallery WebView action with native Download/Pause/Offline ready controls. Website access remains a secondary Account & access menu action for login and access checks.
-- Added Downloads as a separate native page with offline counts, live progress, pause/resume, and completed/failed download entries.
-- Added an automatic-paging regression check to the catalogue tests. Version code is `3000013`.
+- Highlight whole words in timed lyrics with a soft glow and lift, including lyrics that provide syllable timestamps.
+- Compensate for Android media volume in Spectrum and Visualizer on supported outputs, and prevent volume adjustments from triggering song-driven preset changes.
 
-## 3.0.0-alpha12
+## 0.1.394
 
-- Replaced the default E-Hentai WebView landing page with a native black-and-orange catalogue matching the supplied layout: back/search/grid/menu toolbar, Popular/Latest/Filter controls, and two-column portrait covers with titles beneath.
-- Popular and Latest load distinct live lists. Search and category/language/uploader/rating/page-count filters work on both modes; Popular uses batched official metadata and retains popularity order. Latest supports the website's next-page cursor through Load more.
-- Added filter validation, reset/clear, list view, refresh, loading/empty/error/retry states, and a WebView/sign-in fallback. Cancelled catalogue requests cannot overwrite newer tab/search/filter results.
-- Restyled gallery details with cover/title/author, metadata, grouped tags, library/refresh/WebView actions, collapsible description, one Chapter row, download/pause controls, and an orange Start/Continue button.
-- Added bounded thumbnail transfers using existing URL/image validation and atomic writes, with sampled bitmap decoding and saved-metadata compatibility. Existing offline downloads and reader modes remain available.
-- Added synthetic catalogue parsing, search/filter, paging, host-validation, and metadata regression tests. Version code is `3000012`.
+- Play Telegram songs for your Listen Together room directly from the Library.
+- Redesigned Listen Together with clearer playback, invitations and participant controls.
 
-## 3.0.0-alpha11
+## 0.1.393
 
-- Gallery links now open native manga-style details with cover, metadata, tags, page list, Save, Continue reading, and Download gallery actions.
-- Added a fullscreen reader with right-to-left and left-to-right paging, vertical scrolling, pinch/double-tap zoom, page slider, and remembered reading progress/direction.
-- Added Gallery library to Overview and the drawer for saved galleries, offline page counts, and download actions.
-- Gallery downloads run sequentially in an Android data-sync foreground service, with a progress notification, pause, and resume that skips completed pages after interruption/restart.
-- Added atomic metadata and page persistence, separate bounded preview cache, image verification, storage-space checks, session-cookie reuse, and main-site/image-host URL restrictions.
-- Website HTTP/image-limit errors are surfaced instead of marking incomplete galleries successful; quota errors pause pending downloads.
-- Added synthetic gallery-parser and URL validation tests to the existing CI unit-test gate; version code is now `3000011`.
+- Choose separate music and video history, statistics, library, visualizer and video settings sections when exporting a backup.
+- Keep same-line lyric progress and artwork updates local to the components that need them.
+- Reuse unchanged sync records, narrow matching Library searches and reduce Spectrum processing work.
 
-## 3.0.0-alpha10
+## 0.1.392
 
-- Added an **E-Hentai** page to the navigation drawer and Overview for browsing the live website inside ForgePort.
-- Added title/artist/tag search, back/forward, home, reload/stop, page loading progress, pinch zoom, and an external-browser shortcut.
-- Preserve WebView login cookies and navigation history across screen changes and activity recreation.
-- Added loading-error recovery, website/account host restrictions, and safe WebView settings without a native JavaScript bridge.
-- File downloads are declined; Telegram bot downloads, uploads, watchers, and credentials are not included.
-- Made the navigation drawer scrollable for smaller screens and added URL-validation/search tests to the existing CI unit-test gate.
-- Bumped Android version code to `3000010`.
+- Start songs from the beginning when selected or reached in the queue. Resume the last played song from its saved position.
 
-## 3.0.0-alpha09
+## 0.1.391
 
-- Added a persistent **Automatic update pop-ups** toggle, enabled by default, matching Yutaka's update preference behavior.
-- Startup update checks continue in the background even when automatic pop-ups are disabled; only the automatic prompt is suppressed.
-- **Download update** now downloads, verifies, and immediately opens Android's package installer without requiring a second tap.
-- On Android 8+, ForgePort automatically opens the per-app install permission screen when required and resumes installation after the user returns with permission granted.
-- Added an animated Material 3 update-progress banner while downloading, waiting for install permission, or opening the installer.
-- Kept a manual **Install update** fallback when a verified APK already exists or the Android installer was cancelled.
-- Bumped Android version code to `3000009`.
+- Require both Listen Together delivery permissions before joining or creating a room, and a verified Telegram bot before creating one.
+- Start a private Telegram bot chat as needed for song delivery, without adding the bot to the music channel.
 
-## 3.0.0-alpha08
+## 0.1.390
 
-- Staged projects now delete immediately when the trash button is tapped; the confirmation dialog has been removed.
-- Removed success banners after staging a project, deleting a staged project, saving a variable, or deleting a variable.
-- Failure messages remain visible so unsuccessful operations still provide feedback.
-- Added source-verification checks for the direct-delete and no-success-banner behavior.
-- Bumped Android version code to `3000008`.
+- Open Resume and Listen Together from the shortcut cards below Your Mix on Music Home.
+- Sign in to Telegram by scanning a QR code with an already signed-in phone.
 
-## 3.0.0-alpha07
+## 0.1.389
 
-- Removed the large **Local-first project tools** banner from Overview.
-- Added a Yutaka-style in-app updater backed by GitHub Releases.
-- Added automatic update checks when ForgePort opens plus an **Updates** page for manual checks.
-- Added semantic version comparison with prerelease-channel handling, release notes, APK download progress, and direct Android package-installer handoff.
-- Added SHA-256 verification when a release checksum asset is available.
-- Added `FileProvider`-based APK sharing and Android 8+ unknown-app installation permission handling.
-- GitHub Actions now publishes `forgeport-update.json` alongside the APK and checksum.
-- Default update source is `Chowdhury-Siam/ForgePort`, overrideable with `-PupdateGithubRepository=owner/repository`.
-- Bumped Android version code to `3000007`.
+- Play Listen Together songs through Telegram using existing access, temporary channel joins, or permitted bot forwarding.
+- Configure and test a Telegram bot from Settings. Bot credentials are stored on the device.
+- Keep synchronized playback and participant controls while removing audio transfers through the Worker.
+- Keep offline music and video downloads on the device where they were saved.
 
-## 3.0.0-alpha06
+## 0.1.388
 
-- Fixed Android lint failure on API 26 by removing the API 27-only `android:windowLightNavigationBar` attribute from the base theme. Android 12+ splash/theme resources remain in their API-qualified resource directory.
-- Replaced the deprecated `Icons.Filled.ArrowForward` with the auto-mirrored Material icon.
-- Added source-verification regression checks for both fixes.
-- Bumped Android version code to `3000006`.
+- Open Listen Together from the Music Home header and scan room invitations in Auralis on Android.
+- Require an Auralis account on the room’s Worker to join Listen Together.
 
-## 3.0.0-alpha05
+## 0.1.387
 
-- Reworked the Android interface around Material 3 components, spacing, typography, tonal surfaces, icons, cards, navigation drawer, and centered top app bar.
-- Added a new ForgePort launcher identity with adaptive, round, monochrome, legacy, and Android 12+ splash-screen resources.
-- Added automatic GitHub Releases from the Android build workflow. Pushes to `main`/`master` and manual runs publish the built APK plus SHA-256 checksum under the app version tag.
-- Added optional persistent release signing through GitHub repository secrets. When signing credentials are present the workflow publishes a signed release APK; otherwise it publishes the debug APK so CI remains usable without setup.
-- Preserved local-first project processing, automatic GitHub-token matching, Google OAuth/token export, and `Small bug fixes` as the default commit message.
+- Merge music queues, hidden channels, video display settings, playlist artwork, and offline selections between devices.
+- Sync encrypted Telegram login details and restore offline selections from Account & sync.
 
-## 3.0.0-alpha04
+## 0.1.386
 
-- Fixed `compileDebugKotlin` failure in `ForgePortApp.kt` caused by importing Compose's internal `androidx.compose.foundation.layout.weight` symbol.
-- `Modifier.weight(...)` now resolves from the surrounding `RowScope`/`ColumnScope`, which is the supported Compose API usage.
-- Added a source-verification regression check so the invalid import cannot be reintroduced.
+- Sync individual syllables and words to playback with progressive highlighting and accurate seeks.
+- Find detailed timing online or import TTML, QRC, and enhanced LRC. Preserve timing when saving lyrics or reopening cached songs.
 
-## 3.0.0-alpha03
+## 0.1.385
 
-- Fixed GitHub Actions Android SDK setup after Google removed the legacy `tools` SDK package.
-- Upgraded `android-actions/setup-android` from v3 to v4.
-- Explicitly installs only `platform-tools` during SDK setup, then installs Android 36 platform and build-tools with `sdkmanager`.
-- Removed the redundant second license-acceptance command from the workflow.
+- Host or join Listen Together rooms with synchronized playback, shared queues and guest invitations.
+- Share authorized Telegram music temporarily with room members and manage individual playback permissions.
+- Upgrade an existing Auralis Worker from Account & sync and enable automatic updates on the deployment device.
 
-## 3.0.0-alpha02
+## 0.1.384
 
-- Added GitHub Actions Android CI for pushes, pull requests, and manual runs.
-- GitHub Actions installs Java 17 and Android SDK 36, verifies source rules, runs unit tests and lint, and builds the debug APK.
-- Build artifacts include the installable APK plus its SHA-256 checksum.
+- Accept regional Turso database URLs during Worker deployment.
 
-## 3.0.0-alpha01
+## 0.1.383
 
-- Started native Kotlin/Jetpack Compose conversion from ForgePort 2.1.6.
-- Removed the requirement for ForgePort hosting and Turso.
-- Added local staged-project management.
-- Added encrypted local variables with Android Keystore.
-- Added local GitHub publish flow with automatic GitHub token matching.
-- Added local Hugging Face publish and ZIP download flows.
-- Preserved `Small bug fixes` as the commit-message default and fallback.
-- Added local Google Desktop OAuth flow and `token.pickle` / `token.json` export.
+- Merge library data automatically, at sign-in, and when you select Sync now.
+- Keep offline edits, sync intentional deletions, and deduplicate Listening and Watching Stats.
+- Sync DeepL API keys with a separate encryption passphrase.
+
+## 0.1.382
+
+- Set up a self-hosted Cloudflare Worker and Turso database from Account & sync.
+- Check Worker readiness and create the first owner account. Library sync is still in development.
+
+## 0.1.381
+
+- Account & sync now shows an upcoming feature page.
+- Keep your library, playback activity, and backups available on this device.
+
+## 0.1.380
+
+- Let administrators use a verified custom domain for their existing Sync Worker.
+- Keep the same account, local sync history and automatic Worker updates when switching domains.
+
+## 0.1.379
+
+- Update the linked Worker through Cloudflare when its public URL is unavailable.
+- Preserve the Worker’s database, account storage and secrets during automatic updates.
+- Show deployment errors and let owners retry automatic updates from Deploy Database.
+
+## 0.1.378
+
+- Keep video resume bytes when the cache is still writing the video header.
+
+## 0.1.377
+
+- Retry transient Cloudflare connection failures during read-only Worker checks.
+- Show specific deployment connection and access errors.
+
+## 0.1.376
+
+- Show automatic Worker update progress and make deployment controls available when the operation finishes.
+- Keep Worker update checks connected during library sync retries.
+
+## 0.1.375
+
+- Keep Listen Together room requests connected when background sync retries.
+- Show specific connection and Worker errors when a room cannot open.
+
+## 0.1.374
+
+- Let guests join Listen Together without an Auralis account and let signed-in participants share playback controls.
+- Share Listen Together rooms using an invite link or QR code.
+- Fix encrypted DeepL key sync when switching accounts and remove the informational sync card.
+
+## 0.1.371
+
+- Redesign Listen Together with distinct create, join, and active room layouts.
+
+## 0.1.370
+
+- Check the selected Cloudflare Worker before generating a JWT secret, even when another Worker is already linked.
+
+## 0.1.369
+
+- Deploy the bundled Sync Worker from the owner’s Auralis app after each app update.
+
+## 0.1.368
+
+- Move Resume music into the Music Home header.
+
+## 0.1.367
+
+- Remove Geiss - Spiral Artifact from the Visualizer picker and rotation.
+
+## 0.1.366
+
+- Move Listen Together into the Music Home header on Android and Windows.
+- Show notices at the top and animate dialogs downward into view.
+- Identify Workers that lack encrypted DeepL key sync and retry queued changes after an update.
+
+## 0.1.365
+
+- Close the Telegram video stream cleanly when leaving the player during startup or playback.
+- Fit all lyrics options in a shorter desktop menu.
+
+## 0.1.364
+
+- Fix the analyzer lint for optional media IDs in the lyrics cache.
+
+## 0.1.363
+
+- Remove obsolete design references from project documentation, release notes, and test fixtures.
+
+## 0.1.362
+
+- Report lyrics saved to disk accurately during Library refresh and retry failed writes using synced lyrics.
+- Refresh cached lyrics when the Telegram audio file changes, while retaining imported lyrics and user edits.
+- Keep Watching Stats consistent across date ranges when clearing Telegram activity.
+
+## 0.1.361
+
+- Add the missing description to the Find word timing menu item and fix analyzer warnings in lyrics, playback, and sync.
+
+## 0.1.360
+
+- Play music and videos from Telegram channels and Auralis-managed Telegram downloads.
+- Remove device media opening, Android video sharing and external audio attachments.
+- List downloaded Telegram tracks and videos on Home for offline playback.
+
+## 0.1.359
+
+- Merge artist names in Library and undo merges without rewriting songs or listening history.
+- Highlight native word and syllable timing in lyrics, with line timing as a fallback.
+- Create and join Listen Together rooms to follow the host’s Telegram music queue and playback.
+- Add optional AutoMix preloading and crossfades for compatible local or downloaded tracks.
+- Discover new Telegram channels on chat-list updates and improve the contrast of the previous and next video controls.
+
+## 0.1.358
+
+- Give Spectrum an opaque backdrop, full palette colors, and more headroom for loud passages.
+- Brighten Visualizer midtones and keep preset transitions visible while limiting highlights.
+- Capture Android audio more frequently and make short musical attacks easier to see in both views.
+
+## 0.1.357
+
+- Sync DeepL keys and usage automatically after Auralis sign-in, with background migration from existing linked devices.
+- Resume Telegram device linking after an app restart while the sign-in authorization is valid.
+- Sync saved lyrics and reuse translations across devices, including matching copies of local audio files.
+
+## 0.1.356
+
+- Remove the sort button from Recently played and display the latest plays first.
+
+## 0.1.355
+
+- Let video playback close promptly while a local file or Telegram source is being identified.
+- Serialize video audio handoffs so replay cannot compete with an interrupted song resuming.
+- Make video playback tests deterministic on Windows and run the CPU workload benchmark in the default suite.
+
+## 0.1.354
+
+- Track the current song more closely in Spectrum and Visualizer, with isolated music capture where supported and a faster response to changes in frequency and level.
+- Drop outdated audio frames and reset the analysis when seeking.
+
+## 0.1.353
+
+- Share portable settings, Telegram media progress, lyrics, playlist photos, artwork associations, and offline download records across devices.
+- Add encrypted DeepL key and usage sync, connected device management, and Watching Stats date ranges.
+- Match copies of local videos by media fingerprints to share position and watched status.
+
+## 0.1.351
+
+- Rename Lyrics & artwork to Lyrics management.
+- Align recovery cards, item details, selectors, and player notices across Music and Video.
+- Keep synced lyrics sharp while reading manually and give playback controls more space at large text sizes.
+
+## 0.1.350
+
+- Redesign Music and Video Settings with shared headers, compact cards, and responsive control layouts.
+- Carry the same design into playback and visualizer controls, lyrics and DeepL, account and sync, storage, backups, activity, updates, setup, and licenses.
+- Keep preferences and settings actions intact and restore scroll position when returning to a section.
+
+## 0.1.349
+
+- Prevent bright feedback from washing out the FractalDrop visualizer preset.
+- Refresh the README with current playback, lyrics, video, sync, and setup features.
+
+## 0.1.348
+
+- Translate short Japanese lyric fragments and keep single English words such as “surviving” in place.
+
+## 0.1.347
+
+- Keep English phrases in mixed Japanese lyrics and translate the Japanese text at its original timestamp.
+- Reuse valid cached translations and retry Japanese fragments echoed by a translator.
+
+## 0.1.346
+
+- Optionally change the song title and artist when updating a Telegram song with lyrics.
+
+## 0.1.345
+
+- Shorten the Video Library edition selector label to Special.
+
+## 0.1.344
+
+- Choose source and target lyrics languages in a centered, searchable dialog with 119 language options.
+
+## 0.1.343
+
+- Skip automatic translation when reopening an audio file edited by Auralis.
+- Clean up duplicate English translations already saved at the same timestamp.
+
+## 0.1.342
+
+- Open the current Video Library poster in a larger, uncropped preview by clicking or tapping it.
+
+## 0.1.341
+
+- Reduce bright flashes across all Visualizer presets and Spectrum styles while preserving darker detail.
+- Look up missing lyrics in more Japanese catalogs and keep available line timing and source attribution.
+
+## 0.1.340
+
+- Reuse translations already embedded in a song and only send lyric lines that still need a translation.
+- Keep the embedded translation when reopening a song updated on Telegram.
+
+## 0.1.339
+
+- Unify app dialogs with centered layouts, artwork-themed surfaces and shared motion across Music and Video.
+- Give media actions, video controls, metadata pickers, backup actions and text selection menus consistent option cards.
+- Keep dialog actions reachable when the keyboard is open or the window is small, and prevent overlapping dialogs without delaying the selected action.
+
+## 0.1.338
+
+- Keep tiny Telegram previews out of the main Now Playing and Lyrics covers, and show available artwork while the app checks for a sharper embedded cover.
+- Fix the Telegram request used to update an existing song post with embedded lyrics.
+
+## 0.1.337
+
+- Start fetching missing opening bytes during Telegram episode handoff so the decoder can reuse the transfer when it opens the next episode.
+
+## 0.1.336
+
+- Remove the full-width background behind the bottom video player controls.
+
+## 0.1.335
+
+- Start eligible next-episode preloads when playback resumes or buffering clears, even if the playback position has not changed.
+- Correct the autoplay regression test to use the player's normalized local path.
+
+## 0.1.334
+
+- Preload about 10 seconds of the next Telegram episode once playback reaches 80%.
+
+## 0.1.333
+
+- Keep video player controls hidden until the first tap when opening a video or autoplaying the next episode.
+
+## 0.1.332
+
+- Remove the full-width background behind the top video player controls.
+
+## 0.1.331
+
+- Keep the side launcher compact in short video players so it leaves room for brightness and volume gestures.
+- Show the current edition’s poster or placeholder when switching titles and keep missing banners visually neutral.
+
+## 0.1.330
+
+- Keep the video Controls drawer focused on speed, skip segments, repeat, sleep timer, and Android picture-in-picture.
+
+## 0.1.329
+
+- Open Chapters and bookmarks from the video title. Press and hold the title to add a bookmark.
+
+## 0.1.328
+
+- Redesign the video player’s top bar, playback dock, and side launcher with grouped controls and a clearer timeline.
+
+## 0.1.327
+
+- Show placeholder artwork for video editions and titles when their poster is missing or unavailable.
+- Remove more filename release tags, including shorthand source, audio, subtitle, and resolution labels, from video display titles.
+
+## 0.1.326
+
+- Use compact playlist rows with smaller covers and inline actions in Music Library.
+
+## 0.1.325
+
+- Reuse Music Library sort and search results and merge overlapping refreshes for the same Telegram channels.
+- Reuse video edition lists and timeline markers, and reduce repeated text layout in synchronized lyrics.
+- Reduce Spectrum and Visualizer waveform processing and reuse native capture buffers on Android and Windows.
+- Run independent startup tasks together and move large cached translation decoding off the UI isolate.
+
+## 0.1.324
+
+- Give dropdowns and choice dialogs compact individual cards with an accent and checkmark for the current selection.
+- Keep large option lists scrollable and render their cards as needed.
+
+## 0.1.323
+
+- Redesign the Video Library title picker with a compact source menu, clearer poster cards, and search controls that stay visible while scrolling.
+
+## 0.1.322
+
+- Choose seasons, movies, and other videos from a compact dropdown in the Video Library.
+
+## 0.1.321
+
+- Label the movie selector Movie, with numbers when several movies are available.
+- Give each Video History entry its own card.
+
+## 0.1.320
+
+- Use compact Video labels for movie choices in the Library while keeping full titles in the details panel.
+
+## 0.1.319
+
+- Recognize more anime release filenames and match movies, specials, and other editions across related seasons automatically.
+
+## 0.1.318
+
+- Show every channel from Video Browse on Home. The desktop list scrolls within the height of the featured card.
+
+## 0.1.317
+
+- Rename the All videos collection in Video mode to Library.
+
+## 0.1.316
+
+- Open the first season or edition by default in the Video Library selector. Show an Other videos option for files without a recognized edition.
+
+## 0.1.315
+
+- Redesign DeepL API key settings with a centered layout, a clear setup action, and separate account quota and device usage sections.
+
+## 0.1.314
+
+- Choose a season, movie, OVA, ONA, or special from the Video Library information panel when a channel contains multiple editions.
+- Show the selected edition’s catalogue details and artwork when available, and keep its playback queue within that edition.
+
+## 0.1.313
+
+- Match Mahouka S1 filenames to the saved first season of The Irregular at Magic High School so episode cards use the full title and season poster.
+
+## 0.1.312
+
+- Use the same individual song cards across All songs, artist pages, Favorites, playlists, and Recently played in Music Library.
+
+## 0.1.311
+
+- Keep lyrics already in the target language and send only the text that needs translation to Google Translate, MyMemory, and DeepL API.
+- Reuse repeated lines and cached translations, resume incomplete work, and preserve lyric timestamps.
+- Copy only text that needs translation to DeepL in the browser and match the pasted result to the original lyrics.
+- Show submitted characters and successful translations for each provider and DeepL API key.
+
+## 0.1.310
+
+- Give Music Home a full-width mix banner, clearer playback buttons, and aligned Daily Mix, recent tracks, and listening stats on desktop.
+- Reuse the daily shuffle until the date or library changes, and decode Home cover art at the size it needs for the screen.
+- Fix the Windows test for updating lyrics in an existing Telegram post by checking the native file path.
+
+## 0.1.309
+
+- Place the track and artist ranking controls side by side in wide Listening stats layouts and give them room to wrap on smaller screens.
+- Start Library’s Most played sort at the top and show each song’s recorded play count.
+- Group artist names consistently across both rankings and clarify when the dated timeline differs from the all-time totals.
+
+## 0.1.308
+
+- Add DeepL API Free to the in-app lyrics translators, with the DeepL browser shortcut still available.
+- Manage up to 10 labeled DeepL API Free keys and view account quotas and device usage in Lyrics & translation settings.
+
+## 0.1.307
+
+- Open the DeepL translator directly after copying lyrics.
+- Protect Telegram song downloads while embedding lyrics and show which step failed when an update cannot finish.
+
+## 0.1.306
+
+- Open preloaded Telegram episodes without waiting for unrelated buffer cleanup or stopping the decoder twice.
+- Keep the series poster from flashing during short episode switches.
+
+## 0.1.305
+
+- Give every track in All songs its own compact card on mobile and desktop.
+
+## 0.1.304
+
+- Group the video player's central playback controls in a compact capsule with a clearer play and pause button.
+
+## 0.1.303
+
+- Show the matched AniList poster in the Your channels chips on Video Home.
+
+## 0.1.302
+
+- Recognize dotted Telegram uploader tags such as [T4TSA.cc] and use the matched season poster and episode title for those MKV files.
+
+## 0.1.301
+
+- Recover episode titles and AniList posters from unrecognized Telegram uploader tags when the saved series and episode count confirm the match.
+
+## 0.1.300
+
+- Use the same saved AniList match for the Library series header and episode cards.
+- Fix Yamada Season 1 posters and episode labels when saved title metadata lacks the romaji alias or a Telegram uploader tag contains invisible formatting.
+
+## 0.1.299
+
+- Recognize episode numbers in uploader-tagged filenames and reuse the identified AniList poster on episode cards while season details load.
+- Recognize the verified first TV season of Yamada-kun to 7-nin no Majo from the saved AniList entry.
+
+## 0.1.298
+
+- Use season-matched AniList cover artwork for video episodes and a neutral placeholder when the edition is uncertain.
+- Standardize identified episodes as Anime Name - S01E01 across Video Mode and cache the AniList edition metadata.
+
+## 0.1.297
+
+- Keep Telegram music streaming through temporary read failures and resume interrupted downloads from the first missing byte.
+
+## 0.1.296
+
+- Clean up video episode titles and normalize season and episode numbers across Video Home, Library, History, and the player.
+- Use identified series names for episode-only filenames and sort Video Library naturally by display title.
+
+## 0.1.295
+
+- Redesign Video Home with a poster, blurred artwork, and a Resume button beside the playback progress.
+- Share the Music Home wordmark and open watch history from Video Library.
+
+## 0.1.294
+
+- Give Video Home artwork a landscape frame on phones and show the episode thumbnail when available.
+
+## 0.1.293
+
+- Reduce frame drops in Spectrum and Visualizer on Android by adapting drawing resolution and sharing mono audio analysis.
+
+## 0.1.292
+
+- Give Continue watching a clearer progress display with the saved position and total runtime.
+- Restore episode thumbnails for Recently opened and use series art when an episode has no preview.
+
+## 0.1.291
+
+- Remove the vertical seam where series artwork fades into the desktop Video Library header.
+
+## 0.1.290
+
+- Reduce Telegram requests during video streaming and decode smaller images for episode and watch history lists.
+
+## 0.1.289
+
+- Improve desktop layouts for Music and Video Home, Browse, Library, and Settings.
+- Show series details beside the artwork and display more episodes and songs per row on wide windows.
+
+## 0.1.288
+
+- Load release notes in What changed before installing an update, including when the GitHub API is unavailable.
+
+## 0.1.287
+
+- Use the same Library header in Music and Video. Tap the collection shortcuts or swipe between collections.
+
+## 0.1.286
+
+- Swipe the music mini-player sideways to dismiss the playback queue. Tap Undo to restore the queue at the same song and position.
+
+## 0.1.285
+
+- Refresh the Music Library header with a themed vinyl design and shortcuts to every collection.
+- Group Sort, Search, and Settings in the Library toolbar.
+
+## 0.1.284
+
+- Show the available episode thumbnail while a Telegram video opens or resumes.
+- Keep adjacent cached video bytes together so reopening can reuse more of the stream.
+
+## 0.1.283
+
+- Swipe vertically on the left for Android brightness and on the right for volume. The compact meter appears on the opposite side and fades after release.
+- Use horizontal swipes for seeking.
+
+## 0.1.282
+
+- On Android, swipe right for brightness on the left or swipe left for volume on the right.
+
+## 0.1.281
+
+- Reuse cached Telegram video ranges after reopening Auralis for faster resume playback.
+
+## 0.1.280
+
+- Redesign Video Home with a cinematic featured video, playback progress, and artwork shelves for recently opened videos and channels.
+- Open watch history directly from Video Home.
+
+## 0.1.279
+
+- Remove Anime4K from video playback and drop its bundled shaders.
+
+## 0.1.278
+
+- Browse Music and Video channels with redesigned headers that show channel counts.
+- Show the series poster in Video Library when an episode thumbnail is unavailable.
+
+## 0.1.277
+
+- Open video speed, audio, subtitle, and queue controls in bottom sheets. Use the side drawer for direct access to player tools.
+- Adjust playback speed in 0.05× steps, save a default speed, and control audio pitch correction.
+- Select external audio, adjust audio output, and switch the playing queue between list and grid views.
+
+## 0.1.276
+
+- Save video positions on pause, exit and episode changes, including videos already marked watched.
+- Reuse recent Telegram video ranges for faster resume, with automatic eviction and streaming fallback.
+- Preload the next episode in playback order and pause background transfers when the current player buffers.
+
+## 0.1.275
+
+- Match Watching stats to the Listening stats dashboard and show Telegram and on-device activity.
+- Use a more compact Browse header and a themed channel search button in both modes.
+- Recover settings writes from stale temporary files and clear save notices after a successful retry.
+
+## 0.1.274
+
+- Sync watch time and video play counts across devices signed in to the same Auralis account.
+
+## 0.1.273
+
+- Match Listening stats and Music Library’s Most played ranking by play count, with a listening-time ranking available in stats.
+
+## 0.1.272
+
+- Open Watching stats from Video mode to see watch time, plays and videos marked watched.
+
+## 0.1.271
+
+- Keep Music Library collection names fully visible on narrow screens.
+- Show the number of songs on each artist card.
+- Show channels in Browse only after finding audio or video for the active mode.
+
+## 0.1.270
+
+- Keep Artists in a grid and use Sort Library to order the artist cards and their songs.
+
+## 0.1.269
+
+- Use the channel card grid as the only layout in Music Browse.
+- Open Music Library search from a magnifying-glass button in the toolbar.
+
+## 0.1.268
+
+- Show channels with audio in Music Browse and channels with video in Video Browse.
+
+## 0.1.267
+
+- Align the Download and Install buttons with the App updates card on narrow screens.
+
+## 0.1.266
+
+- Hide channels without videos in Music Browse and channels without music in Video Browse.
+- Press and hold a channel in Music Browse to delete it from Auralis Music on this device.
+
+## 0.1.265
+
+- Pull down to refresh Music Browse in the grid and list layouts.
+
+## 0.1.264
+
+- Open channel search from a magnifying-glass icon in the top-right corner of Browse in Video and Music modes.
+
+## 0.1.263
+
+- Remove the Video Library collection dropdown and move the content up below the page indicators.
+
+## 0.1.262
+
+- Use the available desktop width on Music Home and Browse and on Video Home, Browse and Library.
+
+## 0.1.261
+
+- Keep the poster grid as the only channel layout in Video Browse.
+
+## 0.1.260
+
+- Remove the sort button from the Video Library toolbar and default videos to Title (A–Z) when no video sort preference is saved.
+
+## 0.1.259
+
+- Remove the Offline collection and the three-dot toolbar menu from Music Library.
+
+## 0.1.258
+
+- Move the Video Library toolbar higher on desktop and bring the details panel closer to it.
+
+## 0.1.257
+
+- Open the metadata source selector in a scrollable dialog and fit the title search to its results.
+- Press and hold a channel in Video Browse to delete it from Auralis Video on this device.
+- Move the Video Library controls and artwork higher on phones and tighten the spacing around the page indicators.
+
+## 0.1.256
+
+- Replace the Video Browse refresh buttons with pull-to-refresh on the channel grid, list, and episode list.
+
+## 0.1.255
+
+- Redesign Video Browse with a responsive poster grid, an optional list view, and a Recently opened channel filter.
+- Use saved title posters when available and Telegram channel photos as a fallback.
+
+## 0.1.254
+
+- Make the Video Library selector smaller and remove the Offline collection.
+- Remove the repeated channel name and channel video count from the details card. Find metadata attribution under Change title.
+
+## 0.1.253
+
+- Remove video playlists and the Snapshots gallery from Video mode.
+- Save captured PNG frames directly to the Snapshots folder in Downloads.
+
+## 0.1.252
+
+- Redesign Video History as a plain list grouped by local calendar date, with poster artwork, episode numbers, playback times and saved resume positions.
+- Use identified channel titles and posters when available, with video artwork as a fallback.
+- Keep watched toggles and direct delete buttons beside each entry. Hold a row for its other video actions.
+
+## 0.1.251
+
+- Remove the Video Library toolbar's three-dot menu.
+- Make the video collection selector shorter with smaller text, padding and dropdown so the All videos label fits on phones.
+
+## 0.1.250
+
+- Remove the remaining Open video files folder shortcut from Video Home.
+
+## 0.1.249
+
+- Remove search fields from Video Library All videos and Playlists while keeping channel search in Browse and manual metadata title selection.
+
+## 0.1.248
+
+- Remove the On this device libraries, source switches and folder management from Music and Video. Retire old source preferences without deleting media files.
+- Keep seek-bar animation in the paint layer and suspend hidden player animations, without reducing visual quality or the selected frame rates.
+- Use structural playback updates in Video and the visualizer, and refresh Home statistics on whole-second changes while retaining every original playback event.
+- Encode large settings histories away from the UI isolate, skip identical disk writes, and avoid reapplying unchanged sync responses.
+- Reduce temporary memory used by downloaded channel artwork and large metadata responses.
+
+## 0.1.247
+
+- Fix Library controls remaining visible above the keyboard in Music and Video for both Telegram and On this device.
+- Add channel title identification with AniList, TVmaze and Wikipedia, conservative matching, manual title selection and persistent metadata and artwork caches.
+- Show channel posters, banners, expandable synopses, genres and available title details above the existing video list without changing Telegram playback, watched status or resume progress.
+
+## 0.1.246
+
+- Remove an unused import that caused Flutter analysis to fail in CI.
+
+## 0.1.245
+
+- Share the Library layout, search, collection menu, and sorting controls between Telegram and On this device in Music and Video. Each source retains its own content and search state.
+
+## 0.1.244
+
+- Preserve library scroll position when the playback dock appears or a pull-to-refresh updates the view.
+- Keep imported lyrics safe from pending lookups and stop provider fallback when the lyrics repository closes.
+
+## 0.1.243
+
+- Keep Telegram and On this device libraries loaded when switching sources. Pull down to refresh the active library.
+- Enable embedded and online lyrics, Favorites, and Listening Stats for local music.
+- Fix a test timeout in the offline video download progress check.
+
+## 0.1.242
+
+- Show download progress along the bottom of video rows. An Offline badge marks videos saved for offline playback.
+
+## 0.1.241
+
+- Swipe vertically on the left to adjust Android brightness and on the right to adjust volume. Brightness feedback appears on the left and volume feedback appears on the right.
+- Show brightness and volume with compact vertical meters and live percentages.
+
+## 0.1.240
+
+- Add a haptic pulse when pressing and holding the video to boost playback speed.
+
+## 0.1.239
+
+- Tap the video playback speed button to toggle between 1× and 2×. Press and hold it to open the speed picker.
+
+## 0.1.238
+
+- Save Telegram songs and videos for offline playback. Find downloaded media in the Offline collection in each library.
+- Preload a bounded starting range for the next queued Telegram video once the current video is playing smoothly. The range targets about ten seconds, based on the next video’s average bitrate.
+
+## 0.1.237
+
+- Make the lyrics options popup more compact with tighter rows and grouped actions while retaining every option and its description.
+
+## 0.1.236
+
+- Fix the Windows CI smoke check by keeping saved media folder data independent of the Flutter folder picker.
+
+## 0.1.235
+
+- Open the same Video Playlists, History, and Snapshots from either Telegram or On this device. The local Library also offers Folders.
+
+## 0.1.234
+
+- Choose which folders appear in On this device on Android and Windows. Music and Video browse the selected folders and their subfolders.
+- Manage saved folders from the local Library menu. Android remembers access to the folders you choose.
+
+## 0.1.233
+
+- Switch between Telegram and On this device with one compact button in the Music and Video Library headers.
+- Match local music and video to the Telegram Library layout, with shared search and media rows.
+
+## 0.1.232
+
+- Browse MediaStore audio and video on Android or add recursive media folders on Windows. The Music and Video libraries remember their Telegram and On this device selections independently.
+- Search and sort local songs, albums, artists, genres, folders and videos. Play the displayed list in order with the existing players, and see video running times and watched and resume status in the local library.
+- Keep local media information on the device, with Android access management and refresh controls for both platforms.
+
+## 0.1.231
+
+- Redesign Video Home with Continue watching, an Open video files shortcut, channel access and recent videos from Telegram and this device.
+- Show durations in Video Library and Info. Read missing runtimes from supported video headers and remember durations discovered during playback.
+
+## 0.1.230
+
+- Dismiss Skip Intro and Skip Opening prompts after 15 seconds. The prompt returns if you leave the segment and seek back into it.
+
+## 0.1.229
+
+- Restore the Android video surface after it is reclaimed in the background. Resume from the current position and reopen a stalled stream without restarting the app.
+- Mark videos watched at 85% and keep resume positions independently, including for watched videos.
+- Sort season and episode numbers numerically in the Video Library Title (A–Z) order, including mixed leading zeros.
+- Match the Settings & diagnostics page to the compact Settings rows.
+- Manage Music and Video caches separately. Review usage and delete individual entries, categories or all available entries.
+
+## 0.1.228
+
+- Add Most played to Music Library sorting and Music settings, using recorded play counts with stable title/ID ties and independent Video sorting.
+- Reduce video progress rebuilds, collection swipe rebuilds, lyric parsing work and Home listening-history sorting without changing effects or animation timing.
+- Separate Android system-control progress updates from queue and artwork work, decode large settings and sync replies in a background isolate, and reduce sync response buffer allocations.
+- Keep video control bars across the full player window, including black side bars, while preserving video aspect ratio and safe insets.
+- Add pasted DeepL or other translations alongside original lyrics and optionally export both in MP3, FLAC and M4A metadata without re-encoding audio.
+- Customize individual video gestures, seek zones, swipe and zoom sensitivity, temporary speed and control timing in Video settings. Preserve locked skip access and provide a Show controls fallback.
+
+## 0.1.227
+
+- Show video skip buttons automatically for timed intro/opening, OP, ED/ending, outro and other marked chapters, without needing to import those chapters first.
+- Keep the skip button usable while video controls are locked or hidden. Skipping preserves the lock and play/pause state.
+- Prefer saved/manual or AniSkip ranges over overlapping chapter timings, retain post-credit scenes, and avoid guessing sections in videos without timing metadata.
+
+## 0.1.226
+
+- Keep the Visualizer visible through quiet passages and compensate for desktop listening-volume changes.
+- Preserve Windows output samples at full precision so quiet music still drives beats and energy.
+- Prevent listening-volume adjustments from being treated as song section changes.
+
+## 0.1.225
+
+- Restore Visualizer response to quiet beats and energy changes in imported presets.
+- Drive added motion from bass, midrange and treble attacks, and prevent held notes from producing repeated false beats.
+- Let quiet passages recover their beat sensitivity quickly after louder sections.
+
+## 0.1.224
+
+- Remember audio track, subtitles, volume and brightness for each Telegram video channel.
+- Release video and music playback files after use and retain only lyrics and cover art in the music cache.
+
+## 0.1.223
+
+- Keep playback controls available during recoverable decoder errors and show Retry when the video actually aborts.
+
+## 0.1.222
+
+- Remove Visualizer presets with no authored beat response and ProjectM presets with consistently broken warp geometry.
+- Use the curated catalogue in both the preset picker and the persistent shuffle.
+
+## 0.1.221
+
+- Adapt Windows Visualizer resolution under rendering pressure and recover the full drawing size when there is enough headroom.
+- Use fresh Windows loopback samples and let the renderer release its reaction between audio packets.
+
+## 0.1.220
+
+- Reduce desktop Now Playing transition stutter by reusing a small asynchronously blurred image of the origin page while the card moves.
+- Keep transition preview controls at a stable layout size while expanding and collapsing the mini-player.
+
+## 0.1.219
+
+- Add the compatible MilkDrop presets from the supplied ProjectM Add on Presets 2.0 pack. Load preset pages on demand and make the full catalogue searchable.
+- Save the shuffled preset rotation across tracks and restarts. Keep song-driven transitions and vary the animation with the music.
+
+## 0.1.218
+
+- Use sustained changes in loudness, tone, or rhythm to switch Visualizer presets in Song-driven mode. Individual beats continue to animate the current preset.
+- Use gentler crossfades when Song-driven motion changes scenes.
+
+## 0.1.217
+
+- In Song-driven motion, cycle presets on detected musical accents. Show the Change every setting only for timed cycling.
+
+## 0.1.216
+
+- Reduce Android Spectrum drawing and adaptive Visualizer rendering costs. Add 10 Spectrum styles, 10 palettes, six frame limits and compact settings dialogs.
+- Vary automatic Visualizer presets by song and avoid reusing presets within a cycle. Hide visual expansion controls on phones and add rounded floating music controls on Android and Windows.
+- Save MP3, FLAC and M4A songs with the selected lyrics embedded and optionally update an editable Telegram post.
+- Use an explicit Japanese language code in MyMemory and recover translations that lose lyric line breaks.
+
+## 0.1.215
+
+- Make song response visible across all animated presets with bass-onset movement and smooth energy-driven visibility, rather than relying only on each preset's equations. Keep original preset appearance available through the Song-driven motion setting.
+- Detect positive spectral attacks even when overall loudness stays nearly constant, and map normal music levels into the useful preset-energy range without amplifying playback or waveform samples.
+- Preserve all presets, Spectrum, Lyrics, artwork effects, playback controls, Windows focus behavior and the UI lag fixes.
+
+## 0.1.214
+
+- Preserve Android output loudness instead of normalizing quiet and loud passages to similar waveform levels.
+- Drive animated preset bass, mid and treble values from measured song energy and band transients, with silence/stale-input release. Remove artificial waveform gain and retain all presets, phone optimizations and Windows focus behavior.
+- Test the pinned Butterchurn audio pipeline and preset energy values for sustained quiet/loud contrast, independent frequency bands and silence, rather than only checking that samples reach the renderer.
+- Keep playback progress, lyric following and live listening stats local instead of rebuilding the library, artwork and app shell on every audio tick.
+- Avoid synchronous page-image capture during Windows mini-player expansion/collapse while retaining the origin blur, spring transition, artwork effects, reading/scroll state and every control.
+
+## 0.1.213
+
+- Render Spectrum at full display resolution and give animated visualizers native-DPI drawing buffers instead of stretching half-resolution or 960-pixel output.
+- Start visualizers automatically when their panel is selected, without an extra Enable button. Keep Lyrics as the default, respect Android system permission, and retain all pause, visibility and reduced-motion protections.
+- Reduce phone visualizer overhead with lazy engine/preset startup, cached FFT tables, renderer reuse, backpressure and bounded audio reads. Adapt animated pixel work under frame pressure without removing presets, frame limits or full-resolution Spectrum.
+- Follow real song transients more closely with faster Spectrum attack, headroom-limited animated beat emphasis and beat-aware preset cycling, without changing playback or generating a fixed beat clock.
+- Keep Windows Spectrum and Visualizer running behind other apps instead of stopping on focus loss. Still stop when Auralis is minimized/hidden, covered by an in-app page or dialog, paused or using reduced motion; retain Android background protections.
+
+## 0.1.212
+
+- Make Spectrum fill its panel at every pixel density, size the animated visualizer canvas to the panel's aspect ratio, and refresh both renderers when resizing or switching modes.
+- Center the Lyrics/Spectrum/Visualizer selector, visualizer controls and wrapped preset titles while keeping Lyrics, artwork and playback controls intact.
+
+## 0.1.211
+
+- Fix Windows visualizer compilation by avoiding a PCM variable name reserved by Windows SDK RPC headers.
+
+## 0.1.210
+
+- Keep Lyrics import and paste actions ahead of the longer help text so taller fallback fonts do not push them below the visible content panel.
+
+## 0.1.209
+
+- Add offline Spectrum and Butterchurn visualizer panels on Android and Windows alongside the redesigned Lyrics page, which remains the default.
+- Add spectrum styles, colors and frame limits, 99 bundled visualizer presets with search and cycling, and an expanded panel that retains playback controls.
+- Make local output-audio analysis opt-in and stop it when paused, buffering, covered, unfocused, backgrounded or using reduced motion. Android requests its required audio permission; no microphone is opened and no audio is recorded or uploaded.
+
+## 0.1.208
+
+- Give Lyrics a split artwork and lyric layout on desktop, a compact phone header, centered lyric lines, and a full-width playback bar.
+
+## 0.1.207
+
+- Give music more time to buffer at startup and keep repeated selections and stale completion events from restarting an opening song.
+- Resume music at the same position when Android restores temporary audio focus or when an Auralis video finishes or closes.
+
+## 0.1.206
+
+- Make the Video History and Snapshots banners more compact, remove their search bars, and tighten History episode cards while keeping their playback status and actions.
+
+## 0.1.205
+
+- Remove unused Music history, transition, lyrics and sync code, and discard outdated delivery instructions.
+
+## 0.1.204
+
+- Keep a pending Music playlist photo selection open when sync refreshes an unchanged playlist.
+- Show the 1,000-video playlist limit when an addition would exceed it, and preserve the existing playlist.
+- Stop retrying the same sync page when a Worker reports more data without advancing its cursor. Keep local changes queued for the next sync.
+
+## 0.1.203
+
+- Keep separate limits for local and Telegram video resume points so watching videos from one source does not displace saved progress from the other.
+
+## 0.1.202
+
+- Keep loaded music and channel counts if a channel-selection change cannot be saved, and reload the Music Library when Telegram reconnects during a channel-selection save.
+
+## 0.1.201
+
+- Keep a song selected manually when the previous song finishes at the same time, and prevent a pending song from starting after Stop.
+- Refresh the playback position immediately after seeking from Android system media controls, including short jumps.
+
+## 0.1.200
+
+- Avoid a potential Android rendering crash when opening Now Playing by animating over the live page without capturing or blurring it.
+
+## 0.1.199
+
+- Buffer Telegram music before playback begins to avoid a short burst of audio followed by a gap when starting or switching songs.
+
+## 0.1.198
+
+- Refresh Video Settings & diagnostics with responsive action cards, descriptive groups, rounded pop-ups, clearer player/layout controls and dedicated configuration/custom-command editors. Replace inactive diagnostics rows with guidance; keep working diagnostics inside the video player and refresh playback information and console surfaces.
+- Remove the Settings search box in Music and Video. Keep categories directly accessible without changing library, channel or lyrics searches.
+- Refresh Listening stats with a new overview, clearer metric cards, timeline highlights, rankings and listening habits. Preserve period filters, chart/ranking switches, saved listening data, and separate backup/restore actions.
+
+## 0.1.197
+
+- Make Song name and Artist editable in the Music Search lyrics by dialog, prefilled from the current track. Search either field with its search button or the keyboard Search action, including tracks with missing metadata. Keep edits search-only, preserve lyrics until a match is chosen, and discard outdated results after editing or switching songs. Keep the covered player layout stable while the dialog handles the keyboard on compact screens.
+- Auto-detect lyric languages for translation to English, including Latin and non-Latin scripts, with Google Translate or MyMemory. Keep original text, timestamps, provider choices, fallback and the optional English-to-Japanese direction. Update DeepL to detect the source language too, and keep new translations separate from old Japanese-only caches. Provider language support and free-service limits still apply.
+
+## 0.1.196
+
+- Remove the Clear history button from Music's Recently played collection. Preserve saved listening history, browsing, search and playback; leave Video history controls unchanged.
+- Keep Music and Video Library sort choices independent in their sort menus and Settings. Preserve the previous shared choice on upgrade, then save Video sorting with its separate device-local settings without changing Music backups or Worker Sync.
+
+## 0.1.195
+
+- Keep the Android and Windows screen awake while the Music Lyrics page is visible and focused, including paused playback, Static lyrics and loading/empty states. Restore normal timeout on leaving Lyrics, covering the page, minimizing or switching away. Share reference-counted ownership with video playback so neither releases the other's wake lock.
+
+## 0.1.194
+
+- Reduce mini-player opening work by snapshotting the existing page instead of building a duplicate Home or Library tree for the transition blur. Cache the bounded blur once per snapshot, reuse it across animation frames, and release transition textures when fully expanded or returned. Keep the same expansion timing, gestures, reduced-motion behavior and uninterrupted playback.
+
+## 0.1.193
+
+- Use the same playlist card layout, spacing, artwork and menus in Music and Video. Add Change playlist photo and Reset photo, with bounded device-local image copies, rename support and safe cancellation/error handling.
+- Add gentle vertical scroll elasticity and spring press feedback to suitable buttons and cards. Respect reduced-motion accessibility settings; preserve precise horizontal paging, seeking, sliders and video reordering.
+- Refresh the README for current Music/Video workflows, playlist photos, motion behavior, sync boundaries and feature limits.
+
+## 0.1.192
+
+- Match Music Playlists to the rest of the app with rounded artwork cards, song counts, empty states and a prominent Create playlist action. Keep playlist search, editing and saved song order.
+- Give Video Playlists, History and Snapshots the same rounded search-and-content panel as All videos. Keep separate section filters, existing cards and actions, original playback queue indices and unfiltered playlist reordering.
+
+## 0.1.191
+
+- Remove song-row duration labels from Music lists and the separate add-to-queue shortcut from Daily Mix. Keep the three-dot Options / Info menu, its queue actions, duration details and existing playback behavior.
+
+## 0.1.190
+
+- Fix CI hangs in the video History thumbnail and combined music Library widget tests. Wait for the cache refresh summary before checking saved artwork and lyrics.
+
+## 0.1.189
+
+- Load full Telegram thumbnails for video History, including entries saved before restarting. Release completed streaming reads throughout playback to prevent memory from growing with the amount streamed.
+
+## 0.1.188
+
+- Keep video controls in place when the first picture appears. Hide the Android status and navigation bars during full-player playback, with an edge swipe to reveal them temporarily.
+
+## 0.1.187
+
+- Remove the video Quality menu and alternate stream switching. Telegram and local videos play their original files.
+
+## 0.1.186
+
+- Move Sort to the Library header and remove the collection Shuffle and totals in Music and Video. Use Browse to refresh and see each Telegram channel's media count. Music track rows keep queue actions in the three-dot menu.
+
+## 0.1.185
+
+- Fix the snapshot gallery's Windows CI test by waiting for real filesystem deletion and gallery reload instead of a fixed number of zero-delay polling turns. Add a deliberately slow filesystem regression case. Keep snapshot behavior and video quality controls unchanged.
+
+## 0.1.184
+
+- Add a Quality menu to the video player's controls using real Telegram alternate resolutions, with a marked current selection and an Original option. Keep playback position, play/pause state, speed, volume and available audio/subtitle choices when switching, and restore the previous quality if a source switch fails. Local and single-source videos show only their original quality.
+
+## 0.1.183
+
+- Swipe horizontally between Library collections in Music and Video, with tappable page indicators and the existing dropdown selector. Keep Video playlists, history and snapshots inside Library without leaving its navigation.
+
+## 0.1.182
+
+- Fix Android CI verification of compact playlist action sheets by scrolling to off-screen buttons and using consistent test fonts. Keep the existing item actions and playback behavior unchanged.
+
+## 0.1.181
+
+- Add three-dot item actions to Music and Video lists, cards and video queues, opening an artwork-led Options / Info sheet with mode-specific playback, playlist and collection actions.
+
+## 0.1.180
+
+- Redesign Video playlists, history and snapshots with responsive cards, clearer summaries, larger frame previews and helpful empty states.
+
+## 0.1.179
+
+- Remove duplicate Previous chapter and Next chapter shortcuts; keep chapter navigation in Chapters and bookmarks.
+- Match the Video Library header to Music with a split collection menu, video count, shuffle and sort toolbar, and a separate video search field.
+
+## 0.1.178
+
+- Prefer Japanese audio and English subtitles automatically in Video mode, recognizing language names and codes while preserving manual track choices for the current video.
+
+## 0.1.177
+
+- Move Settings & diagnostics into Video Settings. Open Video settings from the playback menu to use live diagnostics.
+
+## 0.1.176
+
+- Hide Lyrics & artwork in Video mode Settings and Settings search.
+
+## 0.1.175
+
+- Move manual video refresh to Browse. Refresh the selected video channel and discover new Telegram channels from the same control.
+
+## 0.1.174
+
+- Fade in Now Playing artwork and controls as the panel expands, removing the blank panel pause on mobile and desktop.
+
+## 0.1.173
+
+- Fix the Flutter analyzer warning in the Music Browse layout toggle.
+
+## 0.1.172
+
+- Make the mini-player follow vertical drags with a blurred background and a staged Now Playing reveal. Fade the full artwork and controls in once the panel settles.
+
+## 0.1.171
+
+- Select multiple music channels in Browse. Move Artists to the Library collection menu and remove the Telegram navigation item and Home sync shortcut.
+
+## 0.1.170
+
+- Rename Music Search to Browse and use the same compass icon as Video on mobile and desktop. Show Browse channels or Browse artists above the music collection.
+
+## 0.1.169
+
+- Remove the cloud, Telegram, and Settings shortcuts from mobile Music Home. Let the Music Search field fill the header.
+
+## 0.1.168
+
+- Remove Settings shortcuts from Video Home and Browse on mobile. Let channel search fill the Browse header.
+
+## 0.1.167
+
+- Add Orientation to the default Android portrait controls, remove A–B Loop, and make Fullscreen desktop-only.
+
+## 0.1.166
+
+- Center video loading on play and pause, show brightness and volume on their gesture sides, and move seek feedback above the transport controls.
+
+## 0.1.165
+
+- Start Android videos in landscape in Match video mode. Switch to portrait once portrait playback is ready.
+
+## 0.1.164
+
+- Align video controls and the seek bar to the picture on desktop and mobile.
+- Tap Space to play or pause on desktop. Hold Space for 2× speed and release to restore the previous speed.
+
+## 0.1.163
+
+- Redesign the video queue with compact rows, a subtler highlight for the current video, and a visible shuffle toggle.
+
+## 0.1.162
+
+- Remove the chevron from unselected channel rows in Video Browse.
+
+## 0.1.161
+
+- Remove the Music shortcut from Video Home and Library and the Telegram shortcut from the desktop Video sidebar.
+
+## 0.1.160
+
+- Rename the Video Search tab to Browse on phones and desktop. Search channels within Browse.
+
+## 0.1.159
+
+- Dim watched video titles and show their thumbnails in grayscale while keeping the videos available for replay.
+
+## 0.1.158
+
+- Move Playlists, History, and Snapshots into the Video Library options menu.
+
+## 0.1.157
+
+- Open Android videos in landscape or portrait according to the video, with a per-video orientation override.
+- Keep Android playback responsive while Telegram buffers. Show Retry when startup stalls.
+- Interrupt pending video reads and wait for the Android decoder to shut down before releasing its surface.
+
+## 0.1.156
+
+- Verify the Telegram backup switch by toggling it on phone and desktop layouts.
+
+## 0.1.155
+
+- Keep the backup selection summary and options reachable when resizing at large text sizes.
+
+## 0.1.154
+
+- Update CI widget tests for channel selection and make the Telegram account backup setup deterministic.
+
+## 0.1.153
+
+- Remove the unused Telegram Video field flagged by static analysis.
+
+## 0.1.152
+
+- Wait for Windows video textures and the renderer to shut down before closing the player.
+
+## 0.1.151
+
+- Mark Telegram episodes watched after playback, or change the watched status manually.
+- Sync Telegram video history, resume positions, and watched markers between devices.
+- Select channels directly from Browse channels. Remove Telegram link opening and video compression.
+
+## 0.1.150
+
+- Group video controls by task and improve the audio, subtitle, decoder, speed, chapters, and queue panels.
+- Stop Windows video playback before detaching the video surface and releasing the decoder.
+
+## 0.1.149
+
+- Accept either startup order for concurrent artwork requests in CI.
+
+## 0.1.148
+
+- Synchronize video shutdown assertions with decoder and stream disposal in CI.
+
+## 0.1.147
+
+- Fix the video shutdown test's asynchronous cleanup in CI.
+
+## 0.1.146
+
+- Fix build analysis errors in Video mode.
+
+## 0.1.145
+
+- Simplify first-run setup and Appearance settings.
+
+## 0.1.144
+
+- Remove Web playback, Syncplay, and the Open files, Browse folders, Open stream, and Open playlist actions from Video mode.
+- Release the video decoder before closing its Telegram stream and wait for video cleanup on app exit.
+
+## 0.1.143
+
+- Trim, center-crop, and compress local videos to MP4 with presets, audio removal, progress, and cancellation.
+- Save and reorder video playlists, discover local M3U and M3U8 files in browsed folders, and reopen videos from persistent playback history.
+- Capture frames to a snapshot library with preview, PNG export, and deletion. Remember subtitle styling and ambient lighting, and import skip segments from marked chapters.
+
+## 0.1.142
+
+- Browse pinned local video folders with grid and list views, queue selection, sorting, and resume markers. Open videos shared to Auralis from Android.
+- Resolve video website URLs with yt-dlp and set resolution, frame rate, codec, container, audio bitrate, and HDR preferences.
+- Add HDR Toys processing presets for GPU-next, an optional Android GPU-next renderer, and Android display refresh-rate matching.
+
+## 0.1.141
+
+- Keep video playback running in a mini-player while browsing Video mode, and import M3U playlists into the video queue.
+- Add Syncplay rooms, Wyzie subtitle search, AniSkip lookups, and editable skip segments with seekbar markers and optional automatic skipping.
+- Add custom mpv command buttons, Lua and JavaScript script loading, mpv configuration editing, live playback statistics, and black-bar detection.
+
+## 0.1.140
+
+- Rework Video playback with portrait and landscape controls, editable control layouts, playback gestures, chapters, bookmarks, and per-video resume.
+- Open Telegram videos, local files, and HTTP streams in a shared player with an editable queue, dual subtitles, frame controls, and Android picture in picture.
+- Add Anime4K presets, ambient lighting, decoder settings, and video processing controls.
+
+## 0.1.139
+
+- Give Music Library a split collection selector and a themed toolbar for shuffle, refresh, and sorting. Keep search in its own field and retain the optional collection tabs.
+
+## 0.1.138
+
+- Match Video Search to Music’s browse layout with themed channel tiles and a list toggle. Highlight the active Library channel in both views.
+
+## 0.1.137
+
+- Give the Library search field and collection selector their own cards, with a gap between them on phones and desktops.
+
+## 0.1.136
+
+- Redesign the Android and Windows mini-player with round artwork, a compact tinted layout, and circular playback controls. Keep seeking available below the Android controls and inline on Windows.
+- Connect the linked Telegram account automatically after an Auralis password sign-in when an updated, already connected device is online. Keep Telegram two-step verification when Telegram requires it.
+
+## 0.1.135
+
+- Let Video Library and channel results scroll behind the floating navigation bar, matching Music. Keep the last item above the bar when fully scrolled.
+
+## 0.1.134
+
+- Use one Auralis layout for in-app dialogs, including Telegram sign-in, playlists, lyrics, backups, sync accounts, video controls, and updates.
+- Match menu choices, selected rows, search fields, cards, buttons, chips, tooltips, and notifications to the active artwork theme.
+
+## 0.1.133
+
+- Mark the selected channel in Video Search and automatically load all playable videos as Telegram pages arrive.
+- Upgrade cached low-resolution previews when sharper artwork is available. Preload neighboring covers, use sharper artwork on high-density displays, and keep blur, swipe, and player transitions.
+- Use the active artwork theme across app dialogs, menus, notifications, and video controls.
+
+## 0.1.132
+
+- Remove the channel dropdowns from Video Library and Search. Find channels by name in Video Search.
+- Open a channel's videos inside Search with the same compact rows, square artwork, and sort order as Library. Library remembers the last channel opened.
+
+## 0.1.131
+
+- Fall back to the public GitHub release and its published checksums if the Releases API is unavailable. Keep platform, installer size, and SHA-256 checks.
+- Show a more specific update-check error and add a GitHub Releases button for manual downloads.
+
+## 0.1.130
+
+- Find Telegram channels by name in Video Search and open them in Library. Filter the channel picker to switch channels from either tab.
+- Use square thumbnails in Video Library and apply the shared Library sort order. Title (A–Z) is the default when no order is saved.
+
+## 0.1.129
+
+- Refresh Telegram channels on entering Video, returning to the app, or tapping Refresh. The open channel picker updates when a new channel arrives.
+- Load recent videos from channel history while Telegram search catches up, and add newly posted videos to the open Library.
+- Use compact rows with smaller thumbnails in Video Library.
+
+## 0.1.128
+
+- Center and style Video dialogs for choosing channels, opening Telegram links, and changing playback speed, audio tracks, or subtitles.
+- Keep Video Search results separate from the Library's channel videos. List channels on Video Home once a playable video is found.
+
+## 0.1.127
+
+- Match Video to Music with shared Home cards, channel browsing tiles, desktop sidebar and all three navigation styles; use the same saved appearance settings in both interfaces.
+- Give Video Search a compact search field and channel grid, keep channel searches in Search, and adapt Home, Search and Library to narrow screens and large text.
+
+## 0.1.126
+
+- Add Music and Video interfaces with separate navigation, a startup choice in setup and General settings, and Home hold to switch between modes.
+
+## 0.1.125
+
+- Hold Home to open Telegram Video. Browse a channel or paste a message link, then stream with fullscreen, seek gestures, speed, and audio and subtitle track controls.
+
+## 0.1.124
+
+- Retry missing local thumbnails and confirm lyrics are saved to disk before counting them. Tap the Library cache totals to see which tracks still need artwork or lyrics.
+
+## 0.1.123
+
+- Sync recently played tracks and qualified plays promptly, send listening progress every five seconds, and refresh open listening stats when another device syncs.
+
+## 0.1.122
+
+- Merge the full cloud copy with the existing local sync document and keep pending changes for the next upload.
+- Add playback repeat and library sort order to General and move the setup shortcut to About.
+
+## 0.1.121
+
+- Removed standalone CSV and JSON exports and the Backup & Restore section from Listening stats.
+
+## 0.1.120
+
+- Show listening time or play count for every timeline period and wrap monthly bars on narrow screens.
+
+## 0.1.119
+
+- Redesigned Backup & Restore with a compact dialog and distinct export, restore, and recovery actions.
+
+## 0.1.118
+
+- Fixed cloud sync reverting corrected listening-stat titles and artists when a backup restored names without changing listening time or play counts.
+
+## 0.1.117
+
+- Added a dedicated Export Backup page with section switches, a live selection count, and Select all and Deselect all controls.
+- Selective backups restore the sections they contain and keep other local data. Full backups and password-protected Telegram backups remain supported.
+
+## 0.1.116
+
+- Added Home with a Daily Mix, recently played music, and a listening stats preview.
+- Added a Search tab with song, artist, and channel search, plus grid and list views for browsing channels and artists.
+- Redesigned Listening Stats with time ranges, an interactive timeline, track and artist rankings, and listening habits.
+- Put sync status and manual sync first in Account & sync, with separate sections for Telegram, the Worker, and account management.
+
+## 0.1.115
+
+- Fixed HTTP 503 on Turso-backed sync by using a Workers-compatible fetch call and rejecting Turso redirects explicitly. Deploy the updated Worker to apply the repair.
+- Worker logs now show the database operation stage and the upstream HTTP status when available.
+
+## 0.1.114
+
+- Fixed a sync stall where separately received listening counters could block favorites, playlists, and other library changes from reaching another device.
+- Account & sync now offers **Sync now** for a two-way sync and shows clearer messages when a Worker rejects the request or its database is unavailable.
+
+## 0.1.113
+
+- Replaced the full-width update banner with a compact floating card on Android and Windows. It shows download progress and release notes. Dismiss it to hide the notice for the current session.
+
+## 0.1.112
+
+- Hold or right-click **Find lyrics online** to search LRCLIB by song name or artist, then choose the matching track.
+
+## 0.1.111
+
+- Connect to your Worker Sync account on the first screen, create an account, or skip setup and connect later in Settings.
+- Redesigned optional setup with clearer progress, interactive previews for library and navigation styles, and a shortcut to skip the remaining steps.
+- Fixed the navigation test to match the three phone tabs and removed a missed tap from the lyrics settings test.
+
+## 0.1.110
+
+- Removed the Now Playing shortcut from phone and narrow-window navigation. Tap the mini-player to open the full player.
+- Worker validation opens owner account setup when no owner exists. Worker update warnings clear when checks succeed, and the Worker base URL shows public health status after updating.
+
+## 0.1.109
+
+- Removed the Now Playing shortcut from the desktop sidebar. Open the full player from the mini-player.
+- Reduced rendering work when opening and closing Now Playing by reusing the blurred background and cover artwork across animation frames.
+
+## 0.1.108
+
+- Now Playing carries the visible cover from the mini-player into the full artwork position, and back when collapsed. The expanding panel keeps its existing spring motion, while the cover follows the same progress instead of entering from beneath the screen.
+
+## 0.1.107
+
+- Kept artwork and lyric cache keys stable when Telegram file or thumbnail IDs change. Existing cache entries are read and migrated without deleting saved files.
+- Saved artwork warming now notifies the player when a prior cover lookup missed. Explicit refresh can retry a thumbnail that failed earlier, and a cached lyric miss no longer hides words subsequently saved to disk.
+- Changed the Library tooltip to describe saved cache totals and retrying uncached media, without claiming that the original artwork or lyrics are unavailable.
+
+## 0.1.106
+
+- Removed the desktop Now Playing side panel so Library and Telegram use the available width. The bottom player and full Now Playing page remain available.
+- Moved the compact Library collection dropdown into the right end of the search bar, with room for search clearing and bounded labels on narrow windows.
+
+## 0.1.105
+
+- Account & sync now fills the Worker URL as soon as deployment or a saved connection updates it, including when returning from Deploy Database. Unrelated updates preserve a Worker URL being edited.
+- Owner sign-in, account recovery, account switching and restored owner sessions recover all saved deployment fields and the automatic-update preference from the encrypted recovery vault. If that recovery copy is missing, a signed-in owner can replenish it from complete saved local credentials. Other accounts cannot recover those credentials.
+
+## 0.1.104
+
+- Separated Windows updater test fixture compilation from the 30-second executable handoff check. Cold PowerShell/.NET startup now has a bounded setup allowance, and compilation, launch and missing-output failures report their own diagnostics. Fixture arguments are published only after the complete file is written.
+
+- Accepted regional Turso database hostnames in the app and bundled Worker while retaining strict endpoint checks. The bundled Worker version advances so automatic updates can install the matching fix.
+
+- Matched setup direction, lyric-source and translator dropdowns to the app’s rounded, themed choice menus. Menus are anchored below their fields, bounded in width and mark the current choice; field labels stay visible and setup busy states disable selection.
+
+## 0.1.103
+
+- Restored the original artwork hover zoom, lift and pointer-following tilt. The animation now wraps the carousel viewport so the rounded cover and its clipping area move together, preserving the full artwork. Reduced motion and artwork navigation remain supported.
+
+## 0.1.102
+
+- Removed the decorative artwork zoom, lift and tilt on mouse hover. Now Playing keeps the full rounded cover inside its carousel at every pointer position; artwork swipe and wheel navigation are unchanged.
+
+## 0.1.101
+
+- Replaced the expandable lyrics settings panel with a regular scrolling card. Removed artwork preload and retention controls from Settings and setup; saved artwork is kept automatically and old switches are ignored on restore.
+- Saved covers now load independently of the two-job metadata limit. Uncached visible requests wait for a slot instead of completing with no cover; upcoming queue artwork is decoded from saved files without starting another library caching pass.
+- Cache checks decode images to reject damaged files. Refresh retries missing artwork and reports actual saved artwork/lyric totals, preserving existing valid files.
+
+## 0.1.100
+
+- Expressive and Classic navigation pills now float over the page. Music and other scrolling content remain visible through the surrounding margins and the gap beside Search, with no reserved solid strip behind the pills.
+- Bottom scroll padding keeps the last item reachable above navigation and the mini-player, including the gesture inset.
+
+## 0.1.99
+
+- Restyled every Settings category with compact rounded cards, themed icon tiles, clearer actions and grouped update status. Library and preference choices use bounded rounded menus with a checkmark for the selected item.
+- Matched active shuffle and repeat colors to the favorite button, and removed the redundant Settings shortcut from Now Playing. Settings remains available through the normal app navigation.
+
+## 0.1.98
+
+- Fixed the dark strip above Now Playing by extending its artwork background into the top system inset while keeping player and lyric controls inside the safe area.
+- Library, navigation and the mini-player retain their safe positions during opening, collapse and rotation; the volume overlay also stays below the top inset.
+
+## 0.1.97
+
+- Fixed the refresh-cache widget test’s Windows CI shutdown hang by running refresh filesystem work outside the fake clock and pumping until cleanup actually completes.
+- The regression still verifies partial caches, repeated refreshes, disk reuse after restart and unchanged existing files. Incremental app caching behavior is unchanged.
+
+## 0.1.96
+
+- Library Refresh now checks the saved cache first and queues only tracks missing artwork or lyrics. The progress total counts those tracks, and a fully cached library has no caching pass.
+- Cached artwork and lyrics are reused without rewriting their files. Missing or invalid entries can be retried; cache keys still isolate accounts and changed song metadata.
+
+## 0.1.95
+
+- Matched Settings to Auralis with its compact header, accent-colored back control and icon tiles, quieter rounded category surfaces, and the same search-field shape as Library.
+- Settings uses the active artwork color scheme throughout; category search, navigation and existing controls remain available.
+
+## 0.1.94
+
+- Fixed the compact Library collection dropdown overflowing in narrow windows when Recently played or another long label is selected. The pill keeps its natural width when space permits and constrains the selected text when needed.
+- Added a regression check using Flutter’s wide fallback test font, which reproduces the Windows CI failure. Setup screenshot tests now load the Windows font on Windows and the Linux font on Linux.
+
+## 0.1.93
+
+- Redesigned Settings as a searchable directory with compact grouped rows and rounded outer corners, followed by focused General, Appearance, Lyrics & artwork, Data & sync, Privacy & security, App updates and About pages.
+- Search recognizes settings/features and provider names. Category Back returns to the filtered directory; another Back returns to Library. Existing media controls, setup, backups, stats, sync, update installation and sign-out remain available, with the floating player retained.
+
+## 0.1.92
+
+- Added a first-run setup with a welcome screen, Telegram connection/channel selection, optional Android notification and battery settings, backup restore, lyrics/translation and artwork preferences, library layout and navigation choices, and a completion screen. Existing installs keep their library; setup can be reopened from Settings.
+- Added compact collection navigation and expressive/classic floating navigation styles, with a configurable corner radius. Appearance choices persist and are included in backups; desktop retains its sidebar.
+- Copy lyrics & open DeepL now includes available LRC timestamps, preserving milliseconds, offsets and multiline originals. Plain lyrics still copy as plain text. Both translation menus share a compact rounded surface.
+
+## 0.1.91
+
+- Android Install update now starts installation directly from the update banner and Settings, without a second Auralis confirmation dialog. Android 12+ uses a self-update install session that requests no further confirmation when the device permits it. Download and pre-install SHA-256 checks, APK validation, install permission handling and retry remain in place. A system confirmation remains available when Android requires it.
+
+## 0.1.90
+
+- Made Listening Stats compact with tighter totals, a seven-day chart, tabbed rankings and expandable backup controls. Settings groups lyrics, artwork and updates into compact sections.
+- Removed volume sliders. Android uses the device volume buttons; desktop Up/Down keys change playback volume and show a temporary on-screen percentage while preserving text editing and dialog navigation.
+- The mini-player floats over the page with content visible behind its margins and sideways movement. Desktop layouts include artwork and track information. Now Playing keeps its smooth collapse into the same retained player card.
+- Shuffle is a visible on/off mode, with selected styling and restoration of upcoming order when disabled. Playback and queued additions are preserved.
+- Current-song lyrics and bilingual translation load automatically. Choose primary/fallback lyric and translation providers, including disabling a fallback, and Japanese–English direction in Settings. Original lyrics, imports, timestamps, cache reuse and the DeepL website option remain available.
+- Artwork preloads and decodes the current song plus the next 10 queued songs by default. The window follows queue changes and can be adjusted. Saved artwork is kept indefinitely by default; temporary artwork can be selected without retaining music files.
+
+## 0.1.89
+
+- Fixed the pause and layout jump when Now Playing lands in the mini-player. The original page and player bar stay mounted, and the card and cached background blur fade away to reveal the real controls before the spring finishes.
+- The spring now settles at a pixel-based tolerance, avoiding an invisible tail that kept the mini-player locked. Opening, dragging, cancellation, navigation and reduced motion keep the same playback behavior.
+
+## 0.1.88
+
+- Lyrics automatically fall back from LRCLIB exact lookup to LRCLIB search and then lyrics.ovh when a source is missing, empty, unavailable, invalid or timed out. Embedded lyrics remain first, and both translation options remain available.
+- Search results are checked against title, artist and duration to avoid unrelated songs/versions. Successful source attribution persists with the lyric cache, and each request has a bounded timeout and response size.
+- Find lyrics online retries the sources explicitly. Failed retries keep the existing lyrics; imported lyrics, newer requests and account changes stop stale fallback results from being saved.
+
+## 0.1.87
+
+- Kept both translation options in the translate button and Lyrics options: Translate in Auralis restores the cached Japanese-to-English Google/MyMemory flow, while Translate with DeepL keeps the free website workflow in both directions.
+- In-app translations retain original text, timestamps, offline cache reuse and original/bilingual toggling. DeepL copies only the original lyrics and leaves results in the browser. Both choices require no API key.
+
+## 0.1.86
+
+- Replaced the Google/MyMemory lyric translation path with DeepL’s free website, as requested. Translate copies original lyrics and opens the selected Japanese–English or English–Japanese page in the browser, with no API key.
+- The dialog explains copying and browser results. Cancellation leaves the clipboard unchanged; stale song changes and browser failures are handled without replacing the original lyrics. Removed the unused online translation client and its cache path.
+
+## 0.1.85
+
+- Added on-demand Japanese-to-English lyrics with a translation button and original/bilingual toggle on phone and desktop. Original lyrics, timestamps and instrumental gaps remain intact.
+- Free Google Translate web lookup falls back to the MyMemory API without an API key. The lyrics dialog explains text sharing and free-service limits; unavailable services show a retry message.
+- Translations persist in the account-scoped device cache, keyed by original lyric content. Late song/account changes and failed responses cannot replace the original or cache an error.
+
+## 0.1.84
+
+- The desktop sidebar now spans the full window height, keeping its tagline and Settings button at the bottom beside the player bar.
+
+## 0.1.83
+
+- Shutdown now drains pending artwork/lyric cache reads and atomic writes before returning, preventing Windows file-lock failures during cleanup.
+- Widget-test cleanup pumps pending real file completions before leaving the fake clock. Added a multiple-cache-instance drain regression without retrying or suppressing failed directory deletion.
+
+## 0.1.82
+
+- Library Refresh now preloads artwork and available embedded/online lyrics in the background, with progress in the library header. Extracted artwork and lyrics persist in an account-scoped device cache for reuse after restart; audio remains temporary.
+- Cache work stops on another refresh, channel/account changes or shutdown. Failed and unavailable entries do not stop the remaining library. Explicit lyric import and lookup actions remain available.
+- Moved the desktop bottom player to the right of the sidebar and removed its redundant artwork/title preview in wide layouts, keeping the playback controls and seek bar in the main content area.
+
+## 0.1.81
+
+- Smoothed the player card transition with direct finger tracking and one velocity-preserving spring on release, replacing the compounded easing curve. Quick drags are measured before the first expanded frame.
+- Cached the fixed background blur and full player layers, paused decorative tickers during the transition, removed the competing page fade and brought player content in earlier to avoid the blank-card flash.
+- Added pixel-distance, retained-blur and frame-interval motion checks alongside existing gesture, cancellation, resize and reduced-motion coverage.
+
+## 0.1.80
+
+- Now Playing grows out of the mini-player card and shrinks back into it, with rounded corners, fading content and a blurred page underneath. Tap or drag up to open; use the down arrow or drag down to close. Short drags settle back into place.
+- Horizontal mini-player drags follow the finger and spring back in either direction while playback, queue and sleep timer stay active. Seeking and transport buttons keep their own gestures.
+- Added transition, drag-cancellation, screen-resize and reduced-motion checks on phone and desktop layouts.
+
+## 0.1.79
+
+- Fixed widget-test shutdown hangs by releasing completed audio-cleanup futures instead of retaining their original async clock. Pending audio deletions remain serialized before replay.
+- Updated adaptive Now Playing checks to allow horizontal artwork swipes while still requiring every control to fit without vertical scrolling. Added a regression check for cleanup across test clocks.
+- Live sync uses its account controller's HTTP transport, keeping test requests inside the fake client and closing pending handshakes with their connection.
+
+## 0.1.78
+
+- Added Include Telegram account to Account & sync. Auralis remembers the linked Telegram identity and protects its application connection values in the private Worker.
+- New devices can connect that Telegram account with a six-digit approval code entered on an already connected device. Each device receives its own Telegram session; session databases, login codes and two-step passwords are not copied to sync.
+- Added approval expiry, one-use requests, account isolation, unlink controls and phone-login fallback. Existing playback, artwork, audio cleanup and rounded media-control changes are retained.
+
+## 0.1.77
+
+- Redesigned the Android system media Stop control with a smaller rounded outline, replacing the oversized solid square in the notification and launcher media player. The icon follows Android’s artwork tint and keeps the existing Stop behavior.
+
+## 0.1.76
+
+- Added username/password accounts, saved account switching, sign-out choices and password-confirmed account deletion. Each account keeps its own library and offline edits.
+- Added one-use recovery codes and an owner administration page, with revocable sign-ins and encrypted deployment-credential recovery after reinstalling.
+- Redesigned Account & sync and Deploy Database, including automatic Worker updates when an app bundles a newer Worker. Existing private-key Workers migrate using the same secret and database.
+
+## 0.1.75
+
+- Played songs are no longer retained as a growing offline audio cache: previous audio files are removed when playback switches, stops or exits normally.
+- Audio fragments used to extract embedded artwork or lyrics are cleaned up after reading; image and lyric caches are retained. Active playback and metadata reads are protected from deletion.
+- Connecting Telegram while idle clears audio/document cache left by older versions without clearing thumbnails, photos, account data or the library. The current song can still use a temporary playback/seek buffer.
+
+## 0.1.74
+
+- Replaced the clipped next-cover strip in Now Playing with a full-size artwork carousel. Covers follow horizontal swipes and snap completely into view.
+- The artwork stays synchronized with playback controls and supports previous/next swipes, queue boundaries and repeat wrapping.
+
+## 0.1.73
+
+- The Now Playing down arrow smoothly reveals the Library and mini-player underneath as the full player slides down and fades away.
+- The returning mini-player stays protected from accidental taps until the transition finishes. Reduced motion and interrupted navigation remain supported.
+
+## 0.1.72
+
+- Now Playing slides smoothly upward when opened from the mini-player, navigation or desktop lyrics preview, matching its downward close animation.
+- Opening respects reduced motion, and Back or navigation can safely interrupt the transition without restarting playback.
+
+## 0.1.71
+
+- Fixed sync setup URL validation on Android and Windows: explicit ports, credentials, paths, queries and fragments are rejected before network requests.
+- Valid HTTPS, libsql and turso database URLs continue to work, with or without a trailing slash.
+
+## 0.1.70
+
+- Fixed the four reported Android/Windows analyzer lints in sync deployment code and its test fixtures by adding required blocks and override annotations.
+
+## 0.1.69
+
+- Added a searchable Telegram country/calling-code picker to phone sign-in on Android and Windows.
+- The verification-code page shows the destination number and offers Change number, with editable phone/country fields, cancellation and a new-code action.
+- Correcting a number keeps the same Telegram login session and clears stale verification codes. Pasting a full international number remains supported without duplicating the selected calling code.
+
+## 0.1.68
+
+- Added Yutaka-style Cloudflare + Turso setup and redeployment inside Android and Windows Settings.
+- The app prepares database tables, uploads its bundled sync Worker, verifies the service and connects the device automatically after deployment.
+- Deployment credentials are protected locally and remembered for retries and service updates. Other devices pair using only the service URL and private sync key.
+- Added transactional Turso storage with rollback, conflict retries and live notifications after committed changes. Existing sync spaces and unrelated Workers are protected from accidental replacement.
+
+## 0.1.67
+
+- Android and Windows releases can include Auralis's Telegram application credentials from GitHub build secrets, so users no longer enter an API ID or API hash.
+- Configured builds initialize Telegram automatically for phone/code sign-in. Existing sessions and restored backups retain their saved API identity; fresh sign-in after logout uses the build identity.
+- Release builds validate both Telegram secrets before compiling. Pull-request and local builds without app credentials retain manual API setup.
+
+## 0.1.66
+
+- Kept the bottom player in a single row on short, wide screens so the Library fits in phone landscape mode.
+- Updated volume tests to use Now Playing and fixed lyrics import test timing while an online lookup is pending.
+
+## 0.1.65
+
+- Fixed the Android and Windows analyzer failures by updating the timed swipe tests to Flutter's supported gesture API.
+- Updated the lyrics animation to the current ticker API and removed a redundant Android audio import.
+
+## 0.1.64
+
+- Added multi-device sync for favorites, playlists, recent music, listening statistics, channel selections and shared preferences on Android and Windows.
+- Added a private Cloudflare sync service with live change notifications, offline retries and deletion tracking. Music, Telegram credentials, playback and volume remain local.
+- Split release automation into Android/Windows builds, a publisher that waits for both builds of the same commit, and workflow cleanup.
+- Successful build runs are cleaned after their artifacts are published. Failed runs become eligible for cleanup ten minutes after completion.
+- Added matching release notes in the app and GitHub Releases, a What’s new page, and automatic notes after upgrading.
+- Automatic update checks run at startup, on return to the app and every thirty minutes. Installation still requires confirmation.
+
+## 0.1.63
+
+- Rounded the bottom player card and removed its repeat, sleep timer and volume controls.
+- Swipe the bottom player left or right to stop playback, clear the playback queue and dismiss it.
+
+## 0.1.62
+
+- Added cover artwork and the Auralis logo to Android system media controls.
+- Moved the lyrics back arrow to the top and removed the duplicate menu and source footer.
+- Missing embedded lyrics automatically fall back to LRCLIB.
+
+## 0.1.61
+
+- Swipe or scroll over artwork to change songs.
+- Added blurred lyrics and a music animation before the first timed line and during timed instrumental gaps.
